@@ -1,0 +1,47 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{
+    node distance=10mm and 55mm
+}
+
+\tikzstyle{arrow} = [->,rounded corners=3pt,-triangle 45]
+
+\node [term,rounded corners=15pt,bottom color=red!50!black!20]  (start) {Start};
+
+\node [input,join,bottom color=blue!50!black!20]                (data)  {
+    Data set: $\data_{1:n}$\\
+    Merged model: $\model_{1:n}$\\
+    Initial state: $\bfx_0$\\
+    Prior: $\hat{\mu}(\bftheta|_{\bfY_{1:n-1}}),\hat{\Sigma}(\bftheta|_{\bfY_{1:n-1}})$
+    };
+
+\node [term,join,text width=5.5cm] (random) {
+    Random initialization: \\
+    $\mu_{\bftheta} \sim \normal{\hat{\mu}(\bftheta|_{\bfY_{1:n-1}}),\hat{\Sigma}(\bftheta|_{\bfY_{1:n}})}$ \\
+    $\Sigma_{\bftheta} = I_{dim(\mu_{\bftheta})}$};
+
+\node [term,join] (UKF) {Apply UKF for one iteration};
+
+\node [test,join] (convergence1) {Has the estimate converged?};
+
+\node [test,join] (test_version) {Stopping condition met?};
+
+\node [term,rounded corners=15pt,bottom color=red!50!black!20]  (stop) {End};
+
+\node [term,right=of convergence1] (new_init) {
+    $\mu_{\bftheta} = \hat{\mu}(\bftheta|_{\data_{1:n}})$\\
+    $\Sigma_{\bftheta} = \hat{\Sigma}({\bftheta|_{\bfY_{1:n}}})$};
+
+\draw [no] (convergence1) -- (new_init) node[midway,above,black] {No};
+\draw [yes] (convergence1) -- (test_version) node[midway,right,black] {Yes};
+\draw [yes] (test_version) -- (stop) node[midway,right,black] {Yes};
+
+\node [left=of test_version,xshift=2cm] (corner) {};
+
+\draw [o-, draw, red,rounded corners]  (test_version.west) -| (corner.north) node[above,near start,black] (noc) {No};
+\draw [->, draw, red,rounded corners]  (corner) |- (random);
+
+\draw [arrow] (new_init) |- (UKF);
+\end{tikzpicture}
+\end{document}

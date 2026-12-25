@@ -1,0 +1,46 @@
+\input{preamble}
+\begin{document}
+\pgfplotsset{
+    axis line style={->},
+    xtick={0,3,6},ytick={0,0.5,1},
+    xticklabels={0,$K$,2$K$},
+    yticklabels={0,$\frac{1}{2}$,1},
+    minor tick num=1,
+    grid=both,
+    every axis plot post/.append style={mark=none,domain=0:6,samples=50,smooth},
+    axis x line*=bottom,
+    axis y line*=left,
+    enlargelimits=upper,
+    legend cell align=left,
+    legend pos=north east,
+    legend style={at={(0.8,1)},anchor=north}
+}
+
+
+\begin{tabular}{rl}
+
+\begin{tikzpicture}[baseline,trim axis left]
+\begin{axis}[
+    title = Activating Hill function,
+    xlabel = {Activator concentration $x_{a}$},
+    ylabel = {Value of the Hill function}
+    ]
+  \addplot[red] {hill_plus(3,1)};
+  \addplot[black,dashed] {hill_plus(3,2)};
+  \addplot[blue,dotted,thick] {hill_plus(3,5)};  
+\end{axis}
+\end{tikzpicture}
+&
+\begin{tikzpicture}[baseline,trim axis right]
+\begin{axis}[
+    title = Inhibiting Hill function,
+    xlabel = Inhibitor concentration $x_{i}$,
+    ]
+  \addplot[red] {hill_minus(3,1)};
+  \addplot[black,dashed] {hill_minus(3,2)};
+  \addplot[blue,dotted,thick] {hill_minus(3,5)};  
+  \legend{h=1,h=2,h=5}
+\end{axis}
+\end{tikzpicture}
+\end{tabular}
+\end{document}

@@ -1,0 +1,47 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{
+    node distance=10mm and 50mm
+}
+
+\tikzstyle{terminal} = [term,rounded corners=15pt,bottom color=red!50!black!20]
+
+\node [terminal]  (start) {Initialize the\\ reference set \emph{Refset}};
+
+\node [term,join] (refset) {Combine the elements of \emph{Refset}};
+
+\node [test,join] (test_local) {Local optimization procedure?};
+
+\node [term] (update) {Update \emph{Refset}};
+
+\node [test,join] (uncombined) {New combinations to test?};
+
+\node [test] (stop_criterion) {Stopping condition met?};
+
+\node [above= of uncombined,yshift=-0.75cm] (corner_south) {};
+\node [left= of uncombined,xshift=4cm] (corner_west) {};
+
+\node [terminal] (end) {End};
+
+\draw [no]  (uncombined.south) -- (stop_criterion.north) node[midway,right,black] {No};
+
+\draw [blue,rounded corners]  (uncombined.west) -| (corner_west.north)  node[above,near start,black] (noc) {Yes};
+\draw [->,blue,rounded corners]  (corner_west) |- (refset);
+
+\node [term,right= of update] (local_solver) {Local optimization procedure};
+\node [term,right= of local_solver] (regeneration) {Regenerate \emph{Refset}};
+
+\draw [->] (local_solver) -- (update);
+
+\draw [yes]  (test_local.east) -| (local_solver) node[near start,above,black] {Yes};
+
+\draw [no]  (test_local.south) -- (update.north) node[midway,right,black] {No};
+
+\draw [->,rounded corners] (regeneration.north) |- (refset);
+
+\draw [no]  (stop_criterion.east) -| (regeneration.south) node[near start,above,black] {No};
+
+\draw [yes]  (stop_criterion.south) -- (end.north) node[midway,right,black] {Yes};
+\end{tikzpicture}
+\end{document}

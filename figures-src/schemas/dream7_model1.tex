@@ -1,0 +1,70 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{scale=0.8,every node/.style={minimum size=1cm},on grid}
+
+    \tikzstyle{activation} = [->, blue,-triangle 45,thick]
+    \tikzstyle{inhibition} = [-|, red,thick]    
+	\begin{scope}[
+		yshift=0,
+		every node/.append style={},
+	]
+		\fill[ball color=red!80] 
+		    (3,3) circle (0.3);
+		\fill[ball color=red!80] 
+		    (0,3) circle (0.3);
+		\fill[ball color=red!80] 
+		    (0,6) circle (0.3);
+		\fill[ball color=red!80] 
+		    (3,6) circle (0.3);
+		\fill[ball color=red!80] 
+		    (6,6) circle (0.3);
+		\fill[ball color=red!80] 
+		    (0,0) circle (0.3);
+		\fill[ball color=red!80] 
+		    (3,0) circle (0.3);
+		\fill[ball color=red!80] 
+		    (6,0) circle (0.3);	
+		\fill[ball color=red!80] 
+		    (6,3) circle (0.3);
+
+		\node [circle,minimum size=0.8cm] (2) at(3,3) {\textcolor{white}{\bf 2}};
+		\node [circle,minimum size=0.8cm] (7) at(0,3) {\textcolor{white}{\bf 7}};
+		\node [circle,minimum size=0.8cm] (6) at(0,6) {\textcolor{white}{\bf 6}};
+        \node [circle,minimum size=0.8cm] (1) at(3,6) {\textcolor{white}{\bf 1}};
+        \node [circle,minimum size=0.8cm] (9) at(6,6) {\textcolor{white}{\bf 9}};
+        \node [circle,minimum size=0.8cm] (8) at(0,0) {\textcolor{white}{\bf 8}};
+        \node [circle,minimum size=0.8cm] (5) at(3,0) {\textcolor{white}{\bf 5}};
+        \node [circle,minimum size=0.8cm] (3) at(6,0) {\textcolor{white}{\bf 3}};
+        \node [circle,minimum size=0.8cm] (4) at(6,3) {\textcolor{white}{\bf 4}};
+
+		\draw[activation]
+			(6) -- (7);
+		\draw[inhibition]
+			(7) -- (8);
+		\draw[activation]
+			(6) to[out=-120,in=120] (8);
+		\draw[inhibition]
+			(6) -- (1);
+		\draw[activation]
+			(8) -- (5);
+		\draw[inhibition]
+			(5) -- (3);
+		\draw[inhibition]
+			(3) -- (2);
+		\draw[activation]
+			(9) -- (4);
+		\draw[activation]
+			(4) -- (3);
+		\draw[activation]
+			(1) to[out=-30,in=30] (2);
+		\draw[inhibition]
+			(2) to[out=150,in=-150] (1);
+		\draw [inhibition]
+		    (9) to [out=150,in=30,looseness=4] (9);
+		\draw [activation]
+		    (1) to [out=150,in=30,looseness=4] (1);		    
+
+	\end{scope}
+\end{tikzpicture}
+\end{document}

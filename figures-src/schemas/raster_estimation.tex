@@ -1,0 +1,12 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=0pt}]
+\node[anchor=north west] at (0,0) {\includegraphics[width=1920bp]{src_estimation}};
+\fill[fill=white] (1575,13) rectangle (1913,46);
+\node[text=black,anchor=west,font=\fontsize{31}{37.2}\selectfont\rmfamily] at (1577,29) {True trajectory};
+\fill[fill=white] (1575,51) rectangle (1913,84);
+\node[text=black,anchor=west,font=\fontsize{31}{37.2}\selectfont\rmfamily] at (1577,67) {Optimal estimate};
+\fill[fill=white] (1575,90) rectangle (1913,123);
+\node[text=black,anchor=west,font=\fontsize{31}{37.2}\selectfont\rmfamily] at (1577,106) {Confidence intervals};
+\end{tikzpicture}
+\end{document}

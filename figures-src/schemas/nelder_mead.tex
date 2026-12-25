@@ -1,0 +1,72 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzstyle{terminal} = [term,rounded corners=15pt,bottom color=red!50!black!20]
+
+\node [terminal]  (start) {0. Initialize \\the simplex};
+
+\node [term,join] (points) {1.\&2. Determine\\$\bftheta_h, \bftheta_s, \bftheta_l, \bftheta_m$\\$f_h, f_s, f_l$};
+
+\node [term,join,text width=3.5cm] (reflection) {3. Reflection: \\$\bftheta_r=\bftheta_m+\alpha(\bftheta_m-\bftheta_h)$};
+
+\node [test,join] (test_frl) {$f_r < f_l$?};
+
+\node [term,join] (Expansion) {3.a. Expansion: $\bftheta_e=\bftheta_m + \gamma(\bftheta_r-\bftheta_m)$};
+
+\node [test,join] (test_fer) {$f_e < f_r$?};
+
+\node [term] (replace_phe) {Replace $\bftheta_h$ with $\bftheta_e$};
+
+\node [test,join] (converged) {Converged?};
+
+\node [above= of converged,yshift=-0.75cm] (corner_south) {};
+\node [left= of converged,xshift=4cm] (corner_west) {};
+
+\node [term, right=of replace_phe] (replace_phr) {Replace $\bftheta_h$ with $\bftheta_r$};
+\node [term, right=of replace_phr] (replace_pis) {4. Shrink: $\forall i \geq 2$ \\$\bftheta_i =\displaystyle \frac{\bftheta_i+\bftheta_l}{2}$};
+\node [term, right=of replace_pis] (replace_phc) {Replace $\bftheta_h$ with $\bftheta_c$};
+
+\node [test,right=of test_frl] (test_frs) {$f_r < f_s$?};
+\node [test,right=of test_frs] (test_frh) {$f_r < f_h$?};
+
+\node [term,text width=3.5cm] (contraction) {3.b. Contraction:\\$\bftheta_c=\bftheta_m+\beta(\bftheta_h-\bftheta_m)$};
+
+\node [test,join] (test_fch) {$f_c < f_h$?};
+
+\node [term,right= of contraction] (replace_phr2) {Replace $\bftheta_h$ with $\bftheta_r$};
+
+\node [terminal,right=of converged] (end) {End};
+
+\draw [yes]  (converged.east) -- (end) node[near start,above,black] {Yes};
+\draw [yes]  (test_frh.east) -| (replace_phr2) node[near start,above,black] {Yes};
+\draw [yes]  (test_frs.south) -- (replace_phr) node[near start,right,black] {Yes};
+\draw [yes]  (test_frl.south) -- (Expansion.north) node[midway,right,black] {Yes};
+\draw [yes]  (test_fer.south) -- (replace_phe.north) node[midway,right,black] {Yes};
+% corrected: Yes and No were swapped in the original
+\draw [no]  (test_fch.south) -- (replace_pis.north) node[midway,right,black] {No};
+\draw [yes]  (test_fch.east) -| (replace_phc) node[near start,above,black]  {Yes};
+\draw [no]  (test_frl.east) -- (test_frs.west) node[above,near start,black] {No};
+\draw [no]  (test_frs.east) -- (test_frh.west) node[above,near start,black] {No};
+\draw [no]  (test_frh.south) -- (contraction) node[right,near start,black] {No};
+\draw [o-, draw, red,rounded corners]  (converged.west) -| (corner_west.north) node[above,near start,black] (noc) {No};
+\draw [->, draw, red,rounded corners]  (corner_west) |- (points);
+\draw [no]  (test_fer.east) -| (replace_phr.north) node[above,near start,black] (noer) {No};
+
+\draw [norm] (replace_phr2) -- (contraction);
+\draw [norm] (replace_phr) |- (corner_south) -| (converged);
+\draw [norm] (replace_pis) |- (corner_south) -| (converged);
+\draw [norm] (replace_phc) |- (corner_south) -| (converged);
+
+\node [note,draw,above=of test_frs, xshift=5cm] (note) {
+    $\bftheta_i$: $i$-th vertex of the simplex\\
+    $f_i$: value of the objective function at $\bftheta_i$\\
+    $\bftheta_h$: vertex with the highest objective function value\\
+    $\bftheta_s$: vertex with the second highest objective function value\\
+    $\bftheta_l$: vertex with the lowest objective function value\\
+    $\bftheta_m$: centroid of all the vertices except $\bftheta_h$\\
+    $\alpha$: reflection coefficient (default: 1)\\
+    $\beta$: contraction coefficient (default: $\frac{1}{2}$)\\
+    $\gamma$: expansion coefficient (default: 2)
+};
+\end{tikzpicture}
+\end{document}

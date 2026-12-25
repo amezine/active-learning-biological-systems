@@ -1,0 +1,12 @@
+[book]
+title = "Design of experiments by active learning for the identification of dynamical biological systems"
+authors = ["Adel Mezine"]
+description = "English translation of the PhD thesis of Adel Mezine (Université Paris-Saclay, 2016), originally written in French."
+language = "en"
+src = "src"
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+additional-css = ["theme/thesis.css"]
+no-section-label = false

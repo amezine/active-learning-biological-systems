@@ -1,0 +1,50 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{
+node distance=10mm and 30mm,
+etc/.style={on chain},
+input/.style={on chain},
+output/.style={on chain},
+}
+
+\tikzstyle{arrow} = [->,rounded corners=3pt,-triangle 45]
+
+\tikzstyle{system} = [term,
+text width=1cm,
+minimum height=0.8cm, minimum width=1cm]
+
+\node [system] (UKF0) {UKF};
+\node [left=of UKF0.east,xshift=8mm] (prior0) {};
+\node [system,right=of UKF0] (UKF1) {UKF};
+\node [right=of UKF1] (UKFi) {};
+\node [system,right=of UKFi] (UKFn) {UKF};
+\node [right=of UKFn.west] (posterior) {};
+
+\node [above=of UKF0] (data0) {$T_K^1,\data_{e_1}$};
+\node [above=of UKF1] (data1) {$T_K^2,\data_{e_2}$};
+\node [above=of UKFn] (datan) {$T_K^n,\data_{e_n}$};
+
+\node [below=of UKF0] (model0) {$\model_{e_1}$};
+\node [below=of UKF1] (model1) {$\model_{e_2}$};
+\node [below=of UKFn] (modeln) {$\model_{e_n}$};
+
+\draw [arrow] (prior0) -- (UKF0) node[above,midway,black] (prior0) {$p(\bftheta)$} node[below,midway] {$\bfx^0_0$};
+\draw [arrow] (UKF0) -- (UKF1) node[above,midway,black] (prior1) {$p(\bftheta|_{\data_{e_0}})$} node[below,near end] {$\bfx^1_0$};
+\draw [arrow] (UKFn) -- (posterior) node[above,midway,black] (posteriorn) {$p(\bftheta|_{\data_{\bfs_{n}}})$};
+
+\draw [arrow] (data0) -- (UKF0);
+\draw [arrow] (data1) -- (UKF1);
+\draw [arrow] (datan) -- (UKFn);
+
+\draw [arrow] (model0) -- (UKF0);
+\draw [arrow] (model1) -- (UKF1);
+\draw [arrow] (modeln) -- (UKFn);
+
+\node [right=of prior1,xshift=-15mm] (prior2) {$p(\bftheta|_{\data_{\bfs_1}})$};
+\node [right=of prior2,xshift=-25mm] (priori) {$\dots$};
+\node [right=of priori,xshift=-30mm] (prior2) {$p(\bftheta|_{\data_{\bfs_{n-1}}})$};
+
+\draw [arrow, dashed] (UKF1) -- (UKFn) node[below,near end,xshift=10mm] {$\bfx^{n}_0$};
+\end{tikzpicture}
+\end{document}

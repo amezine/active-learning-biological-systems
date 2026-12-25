@@ -1,0 +1,15 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=0pt}]
+\node[anchor=north west] at (0,0) {\includegraphics{JAK_STAT_observation}};
+\fill[fill=white] (6,68) rectangle (37,492);
+\node[text=black!75,rotate=90,font=\fontsize{29}{34.8}\selectfont\sffamily] at (20,279) {Concentration (arbitrary units)};
+\fill[fill=white] (494,562) rectangle (723,595);
+\node[text=black!80,font=\fontsize{29}{34.8}\selectfont\sffamily] at (608,578) {Time (minutes)};
+\fill[fill=legendgray] (856,268) rectangle (1076,299);
+\fill[fill=legendgray] (856,299) rectangle (1076,322);
+\fill[fill=legendgray] (888,320) rectangle (1076,330);
+\node[text=black!75,anchor=west,font=\fontsize{25}{30}\selectfont\rmfamily] at (858,283) {$y_1$ (experimental)};
+\node[text=black!75,anchor=west,font=\fontsize{25}{30}\selectfont\rmfamily] at (858,311) {$y_2$ (experimental)};
+\end{tikzpicture}
+\end{document}

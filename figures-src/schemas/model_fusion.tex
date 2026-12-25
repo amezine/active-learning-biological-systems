@@ -1,0 +1,102 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{
+node distance=4mm and 7mm,
+etc/.style={on chain,font=\LARGE},
+input/.style={on chain},
+output/.style={on chain},
+sum/.style = {draw, circle}
+}
+
+\tikzstyle{arrow} = [->,rounded corners=3pt,-triangle 45]
+
+\tikzstyle{system} = [term, font=\large,
+text width=1.2cm,
+minimum height=0.8cm, minimum width=0.8cm]
+
+\tikzstyle{super} = [term, font=\large,
+minimum height=5cm, minimum width=4.5cm,
+bottom color=gray!30!black!20
+]
+
+\tikzstyle{plus} = [sum,font=\large,
+bottom color=gray!30!white!10!
+]
+
+\node (F) [super,xshift=-3cm] {};
+\node (tk) [input] {$t_{0},t_k$};
+
+\node (f1) [system,yshift=6cm] {$\int_{t_0}^{t_k} f dt$};
+\node (f2) [system] {$\int_{t_0}^{t_k} f dt$};
+\node (fi) [etc] {$\vdots$};
+\node (fn) [system] {$\int_{t_0}^{t_k} f dt$};
+
+\node (u1) [input, left=of f1, xshift=0.7cm, yshift=0.5cm] {$\bfu^1$};
+\node (u2) [input, left=of f2, xshift=0.7cm, yshift=0.5cm] {$\bfu^2$};
+\node (un) [input, left=of fn, xshift=0.7cm, yshift=0.5cm] {$\bfu^n$};
+\node (x1-1) [input, left=of f1, xshift=0.2cm] {$\bfx_0^1$};
+\node (x2-1) [input, left=of f2, xshift=0.2cm] {$\bfx_0^2$};
+\node (xn-1) [input, left=of fn, xshift=0.2cm] {$\bfx_0^n$};
+
+\node (x1) [output, right=of f1] {$\bfx_k^1$};
+\node (x2) [output, right=of f2] {$\bfx_k^2$};
+\node (xn) [output, right=of fn] {$\bfx_k^n$};
+
+\node (X0) [input, left=of F] {$\bfx_0$};
+\node (U) [input, above=of F] {$\bfu,\bftheta$};
+\node (X) [output, right=of F] {$\bfx_k$};
+\node (in2) [right=of X0] {};
+
+\draw [->] (u1) |- (f1);
+\draw [->] (x1-1) -- (f1);
+\draw [->] (u2) |- (f2);
+\draw [->] (x2-1) -- (f2);
+\draw [->] (un) |- (fn);
+\draw [->] (xn-1) -- (fn);
+
+\draw [->] (X0) -- (F);
+
+\draw [->] (f1) -- (x1);
+\draw [->] (f2) -- (x2);
+\draw [->] (fn) -- (xn);
+\draw [->] (F) -- (X);
+
+\node (H) [super,right=of X,xshift=3cm,minimum width=5.3cm] {};
+\node (EPS) [input] {$\bfeps_k$};
+
+\node (h1) [system,xshift=-.5cm,yshift=6cm] {$h^1$};
+\node (eps1) [input] {$\bfeps_k^1$};
+\node (hi) [etc,yshift=0.65cm] {$\vdots$};
+\node (hn) [system,yshift=0.25cm] {$h^n$};
+\node (epsn) [input] {$\bfeps_k^n$};
+
+\node (ux1) [input, left=of h1] {$\bfx_k^1$};
+
+\node (uxn) [input, left=of hn] {$\bfx_k^n$};
+
+\node (s1) [plus, right=of eps1] {$\mathbf{+}$};
+\node (y1) [output, right=of s1] {$\bfy_k^1$};
+
+\node (sn) [plus, right=of epsn] {$\mathbf{+}$};
+\node (yn) [output, right=of sn] {$\bfy_k^n$};
+
+\node (Y) [output, right=of H] {$\bfy_k$};
+
+\draw [arrow] (ux1) -- (h1);
+\draw [arrow] (uxn) -- (hn);
+\draw [arrow] (X) -- (H);
+
+\draw [arrow] (h1) -| (s1);
+\draw [arrow] (eps1) -- (s1);
+\draw [arrow] (epsn) -- (sn);
+\draw [arrow] (hn) -| (sn);
+\draw [arrow] (H) -- (Y);
+\draw [arrow] (sn) -- (yn);
+\draw [arrow] (s1) -- (y1);
+\draw [arrow] (EPS) -- (H);
+\draw [arrow] (X0) -- (F);
+\draw [arrow] (U) -- (F);
+\draw [arrow] (tk) -- (F);
+\end{tikzpicture}
+\end{document}

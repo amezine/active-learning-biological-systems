@@ -1,0 +1,91 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+\node [draw,
+    top color=white, bottom color=green!40,
+    minimum width=4.5cm,minimum height = 1.7cm,
+    rounded corners=25pt] (learning) {};
+
+\node[left=of learning,xshift=3.3cm] (corner1) {};
+\node[right=of learning,xshift=-3.5cm] (corner2) {};
+\node [draw,rounded corners,
+    top color=white, bottom color=yellow!50,
+    text width=3cm,align=center] {Learning\\model};
+
+\begin{scope}[
+	xshift=-6cm,
+	yshift=-1.5cm,
+	scale=0.7
+]
+\node[yshift=0.25cm] (L) {};
+\fill [white] ellipse [x radius = 2, y radius = 2/3];
+\path [left color = black!50, right color = blue!50,
+    middle color = blue!25] 
+    (-2+.05,-2.1) arc (180:360:2-.05 and 2/3-.05*2/3) -- cycle;
+\path [top color = blue!25, bottom color = white] 
+    (0,.05*2/3) ellipse [x radius = 2-.05, y radius = 2/3-.05*2/3];
+\path [left color = blue!25, right color = blue!25,
+    middle color = white] (-2,0) -- (-2,-2) arc (180:360:2 and 2/3)
+    -- (2,0) arc (360:180:2 and 2/3);
+\node {$\mathcal{L}$};
+\node at(0,-2.6) (labeled) {};
+
+\node (A) at(-2,-0.7) {};
+\node (B) at(2,-0.7) {}; 
+\node (C) at(-2,-1.5) {};
+\node (D) at(2,-1.5) {}; 
+
+\draw [draw=none,postaction={decorate,decoration={text along path,text align=center,raise=-5pt,text={|\small|Training}}}] (A) to [bend right=20] (B);  
+\draw [draw=none,postaction={decorate,decoration={text along path,text align=center,raise=-5pt,text={|\small|set}}}] (C) to [bend right=20] (D);    
+
+\end{scope}
+
+\node [inner sep=0pt,below,yshift=-3cm] (oracle)
+        {\inputgraphic{active_learning}{4cm}};
+\node[below=of oracle,yshift=1cm] {Oracle (human expert, measuring instrument, $\dots$)};
+\node[right=of oracle,xshift=-3.3cm] (corner3) {};
+    \node[left=of oracle,xshift=3.7cm] (corner4) {};
+
+\begin{scope}[
+	xshift=6cm,
+	yshift=-1.5cm,		
+	scale=0.7
+]
+\fill [white] ellipse [x radius = 2, y radius = 2/3];
+\path [left color = black!50, right color = black!50,
+    middle color = black!25] 
+    (-2+.05,-2.1) arc (180:360:2-.05 and 2/3-.05*2/3) -- cycle;
+\path [top color = black!25, bottom color = white] 
+    (0,.05*2/3) ellipse [x radius = 2-.05, y radius = 2/3-.05*2/3];
+\path [left color = black!25, right color = black!25,
+        middle color = white] (-2,0) -- (-2,-2) arc (180:360:2 and 2/3)
+        -- (2,0) arc (360:180:2 and 2/3);
+	  \node[yshift=0.25cm] (U) {};        
+      \node {$\mathcal{U}$};
+      \node [text width=3cm,align=center] at(0,-1.6) {};
+      \node at(0,-2.6) (unlabeled) {};
+
+    \node (E) at(-2,-0.7) {};
+    \node (F) at(2,-0.7) {}; 
+    \node (G) at(-2,-1.5) {};
+    \node (H) at(2,-1.5) {}; 
+
+    \draw [draw=none,postaction={decorate,decoration={text along path,text align=center,raise=-5pt,text={|\small|Unlabeled}}}] (E) to [bend right=20] (F);
+    \draw [draw=none,postaction={decorate,decoration={text along path,text align=center,raise=-5pt,text={|\small|data}}}] (G) to [bend right=20] (H);      
+
+	\end{scope}
+
+\draw[rounded corners,->,ultra thick,-triangle 60] (L.north) |- (corner1.east)
+	node [above,text=brown] {Learning}
+	node [below,text=brown] {a model} -- (learning.west);
+\draw[rounded corners,->,ultra thick,-triangle 60] (learning.east) -- (corner2.east)
+	node [above,text=brown] {Generalization} 
+	node [below,text=brown] {Prediction} -| (U.north);	
+\draw[rounded corners,->,ultra thick,-triangle 60] (oracle.west) -- (corner4.west) 
+	node [above,text=brown] {Labeled} 
+	node [below,text=brown] {data} -| (labeled.south);
+\draw[rounded corners,->,ultra thick,-triangle 60] (unlabeled.south) |- (corner3.west) 	
+    node [above,text=brown] {Query} 
+    node [below,text=brown] {selection}-- (oracle.east);
+\end{tikzpicture}
+\end{document}

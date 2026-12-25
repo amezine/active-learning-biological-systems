@@ -1,0 +1,54 @@
+\input{preamble}
+\begin{document}
+\pgfplotsset{
+xlabel near ticks,
+ylabel near ticks,
+axis line style={->},
+xtick=\empty,ytick=\empty,
+xlabel={$\theta$}, ylabel={$p(\theta)$},
+every axis plot post/.append style={mark=none,domain=-1.5:4.5,samples=50,smooth},
+axis x line*=bottom,
+axis y line*=left,
+enlargelimits=upper,
+legend cell align=left,
+legend pos=north east,
+legend style={at={(0.8,1)},anchor=north},
+}
+
+\scalebox{0.75}{
+\begin{tabular}{rl}
+\begin{tikzpicture}[baseline,trim axis left]
+\begin{axis}[title = Uninformative prior]
+  \addplot[green, ultra thick] {gauss(0,3)};
+  \addplot[dashed, red, ultra thick] {gauss(2.45,0.65)};
+  \addplot[blue, dotted, ultra thick] {gauss(2.5,0.7)};
+\end{axis}
+\end{tikzpicture}
+&
+\begin{tikzpicture}[baseline,trim axis right]
+\begin{axis}[title = Narrow Gaussian distribution]
+  \addplot[green, ultra thick] {gauss(0,0.2)};
+  \addplot[dashed, red, ultra thick] {gauss(0.5,0.4)};
+  \addplot[blue,dotted,ultra thick] {gauss(2.5,0.7)};
+  \legend{Prior,Posterior,Likelihood}
+\end{axis}
+\end{tikzpicture}
+\\
+\begin{tikzpicture}[baseline,trim axis left]
+\begin{axis}[title = Wide Gaussian distribution]
+  \addplot[green, ultra thick] {gauss(0,0.5)};
+  \addplot[dashed, red, ultra thick] {gauss(1,0.3)};
+  \addplot[blue,dotted, ultra thick] {gauss(2.5,0.7)};
+\end{axis}
+\end{tikzpicture}%
+&
+\begin{tikzpicture}[baseline,trim axis right]
+\begin{axis}[title = Peaked Gaussian distribution]
+  \addplot[green, ultra thick] {gauss(0,0.05)};
+  \addplot[dashed, red, ultra thick] {gauss(0.01,0.1)};
+  \addplot[blue, dotted, ultra thick] {gauss(2.5,0.7)};
+\end{axis}
+\end{tikzpicture}%
+\end{tabular}%
+}
+\end{document}
