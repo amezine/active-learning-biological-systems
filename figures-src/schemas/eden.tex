@@ -1,0 +1,38 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{
+    node distance=10mm and 55mm
+}
+
+\node [term,rounded corners=15pt,bottom color=red!50!black!20]  (start) {Start};
+\node [input,join,bottom color=blue!50!black!20]                (data)  {
+    Utility function of an experiment\\
+    Models of the feasible experiments\\
+    Prior knowledge\\
+    Cost of the experiments\\
+Budget};
+\node [term, join]             (nodep10) {Experiment recommendation};
+\node [term, join, dashed]     (nodep11) {Experiment(s)*};
+\node [term, join]             (nodep12) {Parameter\\estimation};
+\node [term, join]             (nodep13) {Goodness-of-fit test};
+\node [term]    (update) {Budget update};
+
+\node [test, right=of update, text width=7em]       (test1)   {Satisfactory estimate?};
+\node [test, left=of update]  (test2)   {Sufficient budget?};
+
+\draw [no]  (test1.west) -- (update.east) node[midway,above,black] (non) {No};
+
+\draw [->] (update.west) -- (test2.east);
+
+\node [term,rounded corners=15pt, below=of update,yshift=-2cm,bottom color=red!50!black!20] (end) {Final model};
+
+\draw [yes] (test1.south) |- (end.east) node[near start,right,black] {Yes};
+\draw [no]  (test2.south) |- (end.west) node[near start,left,black] {No};
+
+\draw [yes] (test1.south) |- (end.east);
+
+\draw [yes] (test2.north)   |- (nodep10.west) node[near start,left,black] {Yes};
+\draw [norm] (nodep13.east) -| (test1.north);
+\end{tikzpicture}
+\end{document}

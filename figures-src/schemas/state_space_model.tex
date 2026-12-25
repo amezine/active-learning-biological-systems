@@ -1,0 +1,100 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzstyle{state} = [draw, text centered,minimum height=3em, minimum width=3em, circle,bottom     color=blue!50!black!30,top color=white]
+
+\tikzstyle{measurement} = [draw, text centered,minimum height=3em, minimum width=3em, bottom color=green!50!black!20,top color=white]
+
+\tikzstyle{input}=[circle, draw, text centered,minimum height=3em, minimum width=3em,bottom color=purple!80!black!40,top color=white]
+
+\tikzstyle{matrx}=[rectangle,thick,minimum size=1cm,draw=gray!80,fill=gray!20]
+
+\tikzstyle{noise}=[circle,thick,minimum size=1.2cm,draw=yellow!85!black,fill=yellow!40,decorate,
+    decoration={random steps,segment length=2pt,amplitude=2pt}]
+
+\tikzstyle{background}=[rectangle,
+                                                fill=gray!10,
+                                                inner sep=0.2cm,
+                                                rounded corners=5mm]  
+
+  \matrix[row sep=0.5cm,column sep=0.5cm] {
+    &
+        \node (u_k-1) [input]{$\mathbf{u}_{k-1}$}; &
+        &
+        \node (u_k)   [input]{$\mathbf{u}_k$};     &
+        &
+        \node (u_k+1) [input]{$\mathbf{u}_{k+1}$}; &
+        \\
+        \node (w_k-1) [noise] {$\mathbf{w}_{k-1}$}; &
+        \node (B_k-1) [matrx] {$\mathbf{B}$};       &
+        \node (w_k)   [noise] {$\mathbf{w}_k$};     &
+        \node (B_k)   [matrx] {$\mathbf{B}$};       &
+        \node (w_k+1) [noise] {$\mathbf{w}_{k+1}$}; &
+        \node (B_k+1) [matrx] {$\mathbf{B}$};       &
+        \\
+        \node (A_k-2)         {$\cdots$};           &
+        \node (x_k-1) [state] {$\mathbf{x}_{k-1}$}; &
+        \node (A_k-1) [matrx] {$\mathbf{A}$};       &
+        \node (x_k)   [state] {$\mathbf{x}_k$};     &
+        \node (A_k)   [matrx] {$\mathbf{A}$};       &
+        \node (x_k+1) [state] {$\mathbf{x}_{k+1}$}; &
+        \node (A_k+1)         {$\cdots$};           \\
+        \node (v_k-1) [noise] {$\mathbf{v}_{k-1}$}; &
+        \node (H_k-1) [matrx] {$\mathbf{H}$};       &
+        \node (v_k)   [noise] {$\mathbf{v}_k$};     &
+        \node (H_k)   [matrx] {$\mathbf{H}$};       &
+        \node (v_k+1) [noise] {$\mathbf{v}_{k+1}$}; &
+        \node (H_k+1) [matrx] {$\mathbf{H}$};       &
+        \\
+        &
+        \node (z_k-1) [measurement] {$\mathbf{y}_{k-1}$}; &
+        &
+        \node (z_k)   [measurement] {$\mathbf{y}_k$};     &
+        &
+        \node (z_k+1) [measurement] {$\mathbf{y}_{k+1}$}; &
+        \\
+    };
+
+    \path[->]
+        (A_k-2) edge[thick] (x_k-1)
+        (x_k-1) edge[thick] (A_k-1)
+        (A_k-1) edge[thick] (x_k)
+        (x_k)   edge[thick] (A_k)
+        (A_k)   edge[thick] (x_k+1)
+        (x_k+1) edge[thick] (A_k+1)
+
+        (x_k-1) edge (H_k-1)
+        (H_k-1) edge (z_k-1)
+        (x_k)   edge (H_k)
+        (H_k)   edge (z_k)
+        (x_k+1) edge (H_k+1)
+        (H_k+1) edge (z_k+1)
+
+        (v_k-1) edge (z_k-1)
+        (v_k)   edge (z_k)
+        (v_k+1) edge (z_k+1)
+
+        (w_k-1) edge (x_k-1)
+        (w_k)   edge (x_k)
+        (w_k+1) edge (x_k+1)
+
+        (u_k-1) edge (B_k-1)
+        (B_k-1) edge (x_k-1)
+        (u_k)   edge (B_k)
+        (B_k)   edge (x_k)
+        (u_k+1) edge (B_k+1)
+        (B_k+1) edge (x_k+1)
+        ;
+
+    \begin{pgfonlayer}{background}
+        \node [background,
+                    fit=(u_k-1) (u_k+1),
+                    label=left:Input:] {};
+        \node [background,
+                    fit=(w_k-1) (v_k-1) (A_k+1)] {};
+        \node [background,
+                    fit=(z_k-1) (z_k+1),
+                    label=left:Measurement:] {};
+    \end{pgfonlayer}
+\end{tikzpicture}
+\end{document}

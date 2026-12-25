@@ -1,0 +1,275 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{scale=1,every node/.style={minimum size=1cm},on grid}
+
+	\begin{scope}[
+		yshift=0,
+		every node/.append style={},
+	]
+		\fill[ball color=blue!80] 
+		    (1,4) circle (0.15);
+		\fill[ball color=blue!80] 
+		    (2,2) circle (0.15);
+		\fill[ball color=blue!80] 
+		    (4,5) circle (0.15);	
+
+		\node [circle,minimum size=0.15] (1) at(1,4) {};
+		\node [circle,minimum size=0.15] (2) at(2,2) {};
+		\node [circle,minimum size=0.15] (3) at(4,5) {};
+
+		\draw[-]
+			(1) to (3);
+		\draw[-]
+			(2) to (1);
+		\draw[-]
+			(3) to (2);
+		\fill[black]
+			(1) + (-0.1,0) node[left,scale=.7]{$\bftheta_3$}
+			(2) + (-0.1,0) node[left,scale=.7]{$\bftheta_2$}
+			(3) node[above,scale=.7]{$\bftheta_1$};
+
+		\node [draw=none] (t5) at(2,1.5) {\bf 0.\&1. Initial simplex};
+	\end{scope}
+
+	\begin{scope}[
+		xshift=5cm,
+		every node/.append style={},
+	]
+		\fill[ball color=red!80] 
+		    (1,4) circle (0.15);
+		\fill[ball color=blue!80] 
+		    (2,2) circle (0.15);
+		\fill[ball color=blue!80]
+		    (4,5) circle (0.15);
+
+		\node [circle,minimum size=0.15] (1) at(1,4) {};
+		\node [circle,minimum size=0.15] (2) at(2,2) {};
+		\node [circle,minimum size=0.15] (3) at(4,5) {};
+
+		\draw[-]
+			(1) to (3);
+		\draw[-]
+			(2) to (1);
+		\draw[-]
+			(3) to (2);
+
+		\fill[ball color=gray!80]
+		    (3,3.5) circle (0.15);
+		\node [circle,minimum size=0.15] (4) at(3,3.5) {};	    
+		\node (4l) [below of=4,scale=.7,yshift=15mm] {$\bftheta_m$};
+
+		\draw[->,dashed]
+		    (1) to node[draw=none,fill=none,font=\scriptsize,midway,yshift=2.5mm] {$\bftheta_m - \bftheta_h$} (4);
+
+		\fill[black]
+			(1) + (-0.1,0) node[left,scale=.7]{$\bftheta_h$}
+			(2) + (-0.1,0) node[left,scale=.7]{$\bftheta_2$}
+			(3) node[above,scale=.7]{$\bftheta_1$};
+
+		\node [draw=none] (t5) at(2,1.5) {\bf 2. Centroid};
+
+	\end{scope}	
+
+	\begin{scope}[
+		xshift=10cm,
+		every node/.append style={},
+	]
+		\fill[ball color=red!80] 
+		    (1,4) circle (0.15);
+		\fill[ball color=blue!80] 
+		    (2,2) circle (0.15);
+		\fill[ball color=blue!80]
+		    (4,5) circle (0.15);
+		\fill[ball color=blue!80]
+		    (5,3) circle (0.15);		
+
+		\node [circle,minimum size=0.15] (1) at(1,4) {};
+		\node [circle,minimum size=0.15] (2) at(2,2) {};
+		\node [circle,minimum size=0.15] (3) at(4,5) {};
+		\node [circle,minimum size=0.15] (reflexion) at(5,3) {};
+
+		\draw[-]
+			(1) to (3);
+		\draw[-]
+			(2) to (1);
+		\draw[-]
+			(3) to (2);
+		\draw[-]
+			(2) to (reflexion);
+		\draw[-]
+			(3) to (reflexion);			
+
+		\fill[ball color=gray!80]
+		    (3,3.5) circle (0.15);
+		\node [circle,minimum size=0.15] (4) at(3,3.5) {};	    
+		\node (4l) [below of=4,scale=.7,yshift=15mm] {$\bftheta_m$};
+		\node (rl) [below of=reflexion,scale=.7,yshift=15mm] {$\bftheta_r$};
+
+		\draw[->,dashed]
+		    (1) to node[draw=none,fill=none,font=\scriptsize,midway,yshift=2.5mm] {$\bftheta_m - \bftheta_h$} (4);
+		\draw[->,dashed]
+		    (4) to node[draw=none,fill=none,font=\scriptsize,midway,yshift=3mm] {$\alpha(\bftheta_m - \bftheta_h)$} (reflexion);		    
+
+		\fill[black]
+			(1) + (-0.1,0) node[left,scale=.7]{$\bftheta_h$}
+			(2) + (-0.1,0) node[left,scale=.7]{$\bftheta_2$}
+			(3) node[above,scale=.7]{$\bftheta_1$};
+
+    \node [draw=none] (t5) at(2.5,1.5) {\bf 3. Reflection};
+	\end{scope}
+
+	\begin{scope}[
+		yshift=-5cm,
+		every node/.append style={},
+	]
+		\fill[ball color=red!80] 
+		    (1,4) circle (0.15);
+		\fill[ball color=blue!80] 
+		    (2,2) circle (0.15);
+		\fill[ball color=blue!80]
+		    (4,5) circle (0.15);
+		\fill[ball color=green!80]
+		    (5,3) circle (0.15);
+		\fill[ball color=blue!80]
+		    (7,2.5) circle (0.15);		    
+
+		\node [circle,minimum size=0.15] (1) at(1,4) {};
+		\node [circle,minimum size=0.15] (2) at(2,2) {};
+		\node [circle,minimum size=0.15] (3) at(4,5) {};
+		\node [circle,minimum size=0.15] (reflexion) at(5,3) {};
+		\node [circle,minimum size=0.15] (expansion) at(7,2.5) {};
+
+		\draw[-]
+			(3) to (2);
+		\draw[-]
+			(2) to (reflexion);
+		\draw[-]
+			(3) to (reflexion);
+		\draw[-]
+			(3) to (expansion);
+		\draw[-]
+			(2) to (expansion);
+
+		\fill[ball color=gray!80]
+		    (3,3.5) circle (0.15);
+		\node [circle,minimum size=0.15] (4) at(3,3.5) {};	    
+		\node (4l) [below of=4,scale=.7,yshift=15mm] {$\bftheta_m$};
+		\node (rl) [below of=reflexion,scale=.7,yshift=15mm] {$\bftheta_r$};
+
+		\draw[->,dashed]
+		    (1) to node[draw=none,fill=none,font=\scriptsize,midway,yshift=2.5mm] {$\bftheta_m - \bftheta_h$} (4);
+		\draw[->,dashed]
+		    (4) to node[draw=none,fill=none,font=\scriptsize,midway,yshift=3mm] {$\alpha(\bftheta_m - \bftheta_h)$} (reflexion);
+		\draw[->,dashed]
+		    (reflexion) to node[draw=none,fill=none,font=\scriptsize,midway,yshift=3mm] {$\gamma(\bftheta_m - \bftheta_h)$} (expansion);		    
+
+		\fill[black]
+			(1) + (-0.1,0) node[left,scale=.7]{$\bftheta_h$}
+			(2) + (-0.1,0) node[left,scale=.7]{$\bftheta_2$}
+			(3) node[above,scale=.7]{$\bftheta_1$};
+
+	    \node [draw=none] (t5) at(4.5,1.5) {\bf 3.a. Expansion};
+
+	\end{scope}
+
+	\begin{scope}[
+		yshift=-5cm,
+		xshift=7cm,
+		every node/.append style={},
+	]
+		\fill[ball color=red!80] 
+		    (1,4) circle (0.15);
+		\fill[ball color=blue!80] 
+		    (2,2) circle (0.15);
+		\fill[ball color=blue!80]
+		    (4,5) circle (0.15);
+		\fill[ball color=red!80]
+		    (5,3) circle (0.15);
+		\fill[ball color=blue!80]
+		    (4,3.25) circle (0.15);		    
+
+		\node [circle,minimum size=0.15] (1) at(1,4) {};
+		\node [circle,minimum size=0.15] (2) at(2,2) {};
+		\node [circle,minimum size=0.15] (3) at(4,5) {};
+		\node [circle,minimum size=0.15] (reflexion) at(5,3) {};
+		\node [circle,minimum size=0.15] (contraction) at(4,3.25) {};
+
+		\draw[-]
+			(3) to (2);
+		\draw[-]
+			(2) to (reflexion);
+		\draw[-]
+			(3) to (reflexion);
+		\draw[-]
+			(3) to (contraction);
+		\draw[-]
+			(2) to (contraction);
+
+		\fill[ball color=gray!80]
+		    (3,3.5) circle (0.15);
+		\node [circle,minimum size=0.15] (4) at(3,3.5) {};	    
+		\node (4l) [below of=4,scale=.7,yshift=15mm] {$\bftheta_m$};
+		\node (rl) [below of=reflexion,scale=.7,yshift=15mm] {$\bftheta_r$};
+
+		\draw[->,dashed]
+		    (1) to node[draw=none,fill=none,font=\scriptsize,midway,yshift=2.5mm] {$\bftheta_m - \bftheta_h$} (4);
+		\draw[->,dashed]
+		    (reflexion) to node[draw=none,fill=none,font=\scriptsize,xshift=5mm,yshift=3mm] {$\beta(\bftheta_m - \bftheta_h)$} (contraction);		    
+
+		\fill[black]
+			(1) + (-0.1,0) node[left,scale=.7]{$\bftheta_h$}
+			(2) + (-0.1,0) node[left,scale=.7]{$\bftheta_2$}
+			(3) node[above,scale=.7]{$\bftheta_1$};
+
+		\node [draw=none] (t5) at(3.8,1.5) {\bf 3.b. Contraction};
+
+	\end{scope}
+
+	\begin{scope}[
+		yshift=-10cm,
+		xshift=2cm,
+		every node/.append style={},
+	]
+		\fill[ball color=yellow!80] 
+		    (2,2) circle (0.15);
+		\fill[ball color=yellow!80]
+		    (4,5) circle (0.15);
+		\fill[ball color=green!80]
+		    (7,2.5) circle (0.15);
+		\fill[ball color=blue!80]
+		    (4.5,2.25) circle (0.15);	    
+		\fill[ball color=blue!80]
+		    (5.5,3.75) circle (0.15); 			
+
+		\node [circle,minimum size=0.15] (2) at(2,2) {};
+		\node [circle,minimum size=0.15] (3) at(4,5) {};
+		\node [circle,minimum size=0.15] (contraction) at(7,2.5) {};
+		\node [circle,minimum size=0.15] (shrinka) at(4.5,2.25) {};
+		\node [circle,minimum size=0.15] (shrinkb) at(5.5,3.75) {};
+
+		\node (cl) [below of=contraction,scale=.7,yshift=15mm] {$\bftheta_l$};
+
+		\draw[-]
+			(shrinka) to (contraction);
+		\draw[-]
+			(shrinkb) to (contraction);
+		\draw[-]
+			(shrinkb) to (shrinka);
+
+		\node [circle,minimum size=0.15] (4) at(3,3.5) {};	    
+
+		\draw[->,dashed]
+		    (2) to node[draw=none,fill=none,font=\scriptsize,midway,yshift=2.5mm] {$\frac{1}{2}(\bftheta_l - \bftheta_2)$} (shrinka);
+		\draw[->,dashed]
+		    (3) to node[draw=none,fill=none,font=\scriptsize,midway,yshift=2.5mm] {$\frac{1}{2}(\bftheta_l - \bftheta_1)$} (shrinkb);		    
+
+		\fill[black]
+			(shrinka) + (-0.1,0) node[below,scale=.7]{$\bftheta_2$}
+			(shrinkb) node[above,scale=.7]{$\bftheta_1$};
+
+		\node [draw=none] (t5) at(5,1.5) {\bf 4. Shrink};
+
+	\end{scope}
+\end{tikzpicture}
+\end{document}

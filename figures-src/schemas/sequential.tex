@@ -1,0 +1,17 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzstyle{block} = [draw, text centered, fill=yellow!20, 
+    minimum height=3em, minimum width=6em, rounded corners]
+\tikzstyle{label} = [above]
+\tikzstyle{arrow} = [->,rounded corners=3pt,-triangle 45]
+
+\node [term] (A) [block] at ( 0,   0) {Estimation};
+\node [term] (B) [block] at ( 4,-2) {Experimental design};
+\node [term] (C) [block] at (-4,-2) {Experimentation};
+
+\draw [arrow] (A) -| node [label, near start]      {$\hat{\bftheta}_{i}$} (B) ;
+\draw [arrow] (B) -- node [label, midway, below]   {$e_{i+1}$} (C) ;
+\draw [arrow] (C) |- node [label, near start,left,yshift=-0.5cm] {$\bfy_{i+1}$} node [label, near end] {$i\leftarrow i+1$} (A) ;
+\end{tikzpicture}
+\end{document}

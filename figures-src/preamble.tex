@@ -1,0 +1,229 @@
+\documentclass[11pt,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amssymb,amsmath,xspace,graphicx,calc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{decorations.text,decorations.pathmorphing,trees,calc,shapes,arrows,chains,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.12}
+\DeclareMathAlphabet\mathbfcal{OMS}{cmsy}{b}{n}
+\newcommand{\SetKw}[2]{}
+\setlength{\textwidth}{15cm}
+\graphicspath{{graphics/}}
+\newcommand{\inputgraphic}[2]{\includegraphics[width=#2]{#1}}
+\newcommand{\svgdimension}[1]{\setlength{\unitlength}{\svgwidth}}
+\newcommand{\btext}[1]{\makebox(0,0)[lb]\smash{\textcolor{black}{#1}}}
+\newcommand{\wtext}[1]{\makebox(0,0)[lb]\smash{\textcolor{white}{#1}}}
+\newcommand{\rtext}[1]{\makebox(0,0)[lb]\smash{\textcolor{red}{#1}}}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\argmax}{\operatorname*{argmax}}
+\newcommand{\argmin}{\operatorname*{argmin}}
+\def\done{\\$\text{\rlap{$\checkmark$}}\square$ }
+\def\toDo{\\$\text{}\square$ }
+\newcommand{\bslash}{\mbox{\char`\\}}
+\def\bbbr{{\rm I\!R}}
+\def\bbbm{{\rm I\!M}}
+\def\bbbn{{\rm I\!N}}
+\def\bbbf{{\rm I\!F}}
+\def\bbbh{{\rm I\!H}}
+\def\bbbk{{\rm I\!K}}
+\def\bbbp{{\rm I\!P}}
+\def\cala{\mathcal{A}}
+\def\calc{\mathcal{C}}
+\def\calh{\mathcal{H}}
+\def\cali{\mathcal{I}}
+\def\calk{\mathcal{K}}
+\def\call{\mathcal{L}}
+\def\calm{\mathcal{M}}
+\def\caln{\mathcal{N}}
+\def\calv{\mathcal{V}}
+\def\calu{\mathcal{U}}
+\def\cals{\mathcal{S}}
+\def\calr{\mathcal{R}}
+\def\calt{\mathcal{T}}
+\def\calx{\mathcal{X}}
+\def\caly{\mathcal{Y}}
+\def\calz{\mathcal{Z}}
+\def\SIGMA{\mathbf{\Sigma}}
+\def\bfA{\mathbf{A}}
+\def\bfB{\mathbf{B}}
+\def\bfC{\mathbf{C}}
+\def\bfF{\mathbf{F}}
+\def\bfH{\mathbf{H}}
+\def\bfI{\mathbf{I}}
+\def\bfL{\mathbf{L}}
+\def\bfM{\mathbf{M}}
+\def\bfP{\textbf{P}}
+\def\bfQ{\mathbf{Q}}
+\def\bfR{\mathbf{R}}
+\def\bfU{\mathbf{U}}
+\def\bfV{\mathbf{V}}
+\def\bfX{\mathbf{X}}
+\def\bfY{\mathbf{Y}}
+\def\bfZ{\mathbf{Z}}
+\def\bfzero{\mathbf{0}}
+\def\bfr{\mathbf{r}}
+\def\bff{\mathbf{f}}
+\def\bfa{\mathbf{a}}
+\def\bfb{\mathbf{b}}
+\def\bfc{\mathbf{c}}
+\def\bfe{\mathbf{e}}
+\def\bfy{\mathbf{y}}
+\def\bfp{\mathbf{p}}
+\def\bfz{\mathbf{z}}
+\def\bfx{\mathbf{x}}
+\def\bfu{\mathbf{u}}
+\def\bfg{\mathbf{g}}
+\def\bfs{\mathbf{s}}
+\def\bft{\mathbf{t}}
+\def\bfsigma{\boldsymbol{\sigma}}
+\def\bftheta{\boldsymbol{\theta}}
+\def\bfeps{\boldsymbol{\epsilon}}
+\def\bfmu{\boldsymbol{\mu}}
+\def\bmE{\mathcal{E}}
+\def\bfw{\mathbf{w}}
+\def\bfv{\mathbf{v}}
+\def\xpset{\mathcal{E}}
+\def\bexp{\mathbb{E}}
+\def\powerset{\mathcal{P}(\xpset)}
+\def\powersetB{\mathcal{P}_{B}(\xpset)}
+\def\powersetBk{\mathcal{P}_{B_k}(\xpset_k)}
+\def\powersetBn{\mathcal{P}_{B_n}(\xpset_n)}
+\def\kstwo{ks2\mbox{-test}}
+\pgfmathdeclarefunction{hill_plus}{2}{
+  \pgfmathparse{x^#2 / (x^#2 + #1^#2)}
+}
+\pgfmathdeclarefunction{hill_minus}{2}{
+  \pgfmathparse{#1^#2 / (x^#2 + #1^#2)}
+}
+\definecolor{greenyellow}{RGB}{173,255,47}
+\definecolor{yellowgreen}{RGB}{154,205,50}
+\definecolor{green}{rgb}{0.0, 0.5, 0.0}
+\definecolor{blue}{rgb}{0.0, 0.5, 1.0}
+\definecolor{red}{rgb}{1.0, 0.13, 0.32}
+\pgfmathdeclarefunction{gauss}{2}{
+  \pgfmathparse{1/(#2*sqrt(2*pi))*exp(-((x-#1)^2)/(2*#2^2))}
+}
+\newcommand{\citationChap}[2]{\epigraph{\og \textit{#1} \fg{}}{#2}}
+\newcommand{\GP}[3]{{g^{+}_{#2,#1}}(p_{#2}^{#3})}
+\newcommand{\GM}[3]{{g^{-}_{#2,#1}}(p_{#2}^{#3})}
+\newcommand{\HP}[2]{{\color{blue} g^{+}_{#2,#1}}(x_{p_#2})}
+\newcommand{\HM}[2]{{\color{red} g^{-}_{#2,#1}}(x_{p_#2})}
+\newcommand{\hp}[2]{
+    \left[{\color{blue}
+        \frac{p_{#1}^{h_{{#1}{#2}}}}{{K_{{#1}{#2}}}^{h_{{#1}{#2}}}+p_{#1}^{h_{{#1}{#2}}}}}
+    \right]
+}
+\newcommand{\hm}[2]{
+    \left[{\color{red}
+        \frac{{K_{{#1}{#2}}}^{h_{{#1}{#2}}}}{{K_{{#1}{#2}}}^{h_{{#1}{#2}}}+p_{#1}^{h_{{#1}{#2}}}}}
+    \right]
+}
+\newcommand{\xr}[1]{r_{#1}}
+\newcommand{\xp}[1]{p_{#1}}
+\newcommand{\dxr}[1]{\dot{r_{#1}}}
+\newcommand{\dxp}[1]{\dot{p_{#1}}}
+\newcommand{\kr}[1]{k_{r_{#1}}}
+\newcommand{\kp}[1]{k_{p_{#1}}}
+\newcommand{\vmax}[1]{\gamma_{#1}}
+\newcommand{\inducer}[1]{\vmax{#1}}
+\newcommand{\tauxtr}[1]{\rho_{#1}}
+\newcommand{\repressor}[1]{\tauxtr{#1}}
+\newcommand{\degradp}[0]{k_p}
+\newcommand{\degradr}[0]{k_r}
+\newcommand{\newhill}{h}
+\newcommand{\hill}[2]{h_{#1#2}}
+\newcommand{\K}[2]{K_{#1#2}}                % Constante de Michaelis \K{régulé}{régulateur}
+\newcommand{\Kill}[2]{K_{#1#2}}             % Constante de Michaelis \K{régulé}{régulateur}
+\newcommand{\Kji}{K_{ji}}                   % Constante de Michaelis K_{ji}
+\def\ES{\left[ES\right]}
+\def\E{\left[E\right]}
+\def\P{\left[P\right]}
+\def\S{\left[S\right]}
+\newcommand{\card}[1]{|#1|}
+\newcommand{\transpose}[1]{#1^\mathsf{T}}
+\def\prior{\Theta_{0}}
+\newcommand{\posterior}[1]{\hat{\Theta}|_{#1}}
+\newcommand{\mean}[2]{\mathbb{E}_{#2}\left[#1\right]}
+\newcommand{\Mean}[2]{\mathbb{E}_{#2}#1}
+\def\loss{\ell}
+\def\VS{\mathcal{V}}
+\def\ukf{\mbox{UKF}}
+\def\learner{\mathcal{L}earner}
+\def\committee{\calc}
+\def\state{\mathcal{S}}
+\def\action{\mathcal{A}}
+\def\gain{\boldsymbol{\calk}}
+\def\sample{\langle(\bfx_1,y_1),(\bfx_2,y_2)\dots(\bfx_n,y_n)\rangle}
+\def\xpset{\mathcal{E}}
+\def\actionset{\mathcal{A}}
+\def\data{\bfY}
+\def\model{\mathcal{M}}
+\def\rewarder{\mathcal{R}eward}
+\def\estimator{\mathcal{T}}
+\def\estimation{\tau}
+\def\copt{\it{criterion}}
+\def\nbperturbations{n_{pert}}
+\def\nbexp{n}
+\def\apriori{\textit{a priori}\xspace}
+\def\aposteriori{\textit{a posteriori}\xspace}
+\def\invitro{\textit{in vitro}\xspace}
+\def\insilico{\textit{in silico}\xspace}
+\def\invivo{\textit{in vivo}\xspace}
+\def\mif{\mathbfcal{I}}
+\def\tsb{$\theta\sigma\beta$}
+\SetKw{KwAlgo}{Algo}
+\newcommand{\normal}[1]{\caln(#1)}
+\newcommand{\uniform}[1]{\calu(#1)}
+\newcommand{\arms}[0]{\bfa}
+\def\horizon{L}
+\def\dispersion{\Delta}
+\newcommand{\spectre}[1]{\Lambda(#1)}
+\newcommand{\trace}[1]{\Tr(#1)}
+\def\suchthat{\mbox{ / }}
+\def\Loss{\boldsymbol{\loss}}
+\def\odessa{ODESSA\xspace}
+\def\paradoxal{EDEN\xspace}
+\def\eden{EDEN\xspace}
+\def\UKF{UKF\xspace}
+\def\EKF{EKF\xspace}
+\def\SUNDIALS{SUNDIALS\xspace}
+\def\wildtype{\emph{wildtype}\xspace}
+\def\jakstat{JAK/STAT\xspace}
+\def\NelderMead{Nelder-Mead\xspace}
+\def\ess{eSS\xspace}
+\def\adam{Adam\xspace}
+\newcommand{\diag}[1]{\mbox{diag}(#1)}
+\tikzset{
+    >=triangle 60, 
+    every base/.style={rounded corners},
+    start chain=going below,    % General flow is top-to-bottom
+    node distance=15mm and 50mm, % Global setup of box spacing
+    every join/.style={norm,rounded corners},   % Default linetype for connecting boxes
+    note/.style={align=left,top color=yellow!10, bottom color=yellow!40,rounded corners},
+    base/.style={draw, circle ,on chain, on grid, align=center, 
+    minimum height=4ex,top color=white, bottom color=gray!50!black!20, font={\sffamily}},
+    input/.style={base, trapezium, trapezium left angle=70, trapezium right angle=110},
+    proc/.style={base, rectangle, text width=9em},
+    test/.style={base, diamond, aspect=2, text width=6em,bottom color=green!50!black!20},
+    term/.style={proc, rounded corners, minimum height=7ex},
+    % coord node style is used for placing corners of connecting lines
+    coord/.style={coordinate, on chain, on grid, node distance=6mm and 25mm},
+    % nmark node style is used for coordinate debugging marks
+    nmark/.style={draw, cyan, circle, font={\sffamily\bfseries}},
+    % -------------------------------------------------
+    % Connector line styles for different parts of the diagram
+    norm/.style={->, draw, black,rounded corners},
+    free/.style={->, draw, black,rounded corners},
+    cong/.style={->, draw, red,rounded corners},
+    it/.style={font={\small\itshape}},
+    no/.style={o->, draw, red,rounded corners},
+    yes/.style={*->, draw, blue,rounded corners}
+}
+
+
+\providecommand{\ieme}{\textsuperscript{th}}
+\definecolor{cb}{HTML}{1F77B4}\definecolor{cg}{HTML}{2CA02C}\definecolor{cy}{HTML}{E8B923}
+\definecolor{legendgray}{HTML}{D8D8D8}\definecolor{nightgray}{HTML}{D9D9D9}\definecolor{midred}{HTML}{DE3319}

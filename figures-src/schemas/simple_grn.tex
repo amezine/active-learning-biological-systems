@@ -1,0 +1,21 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzstyle{node} = [draw, text centered, minimum height=1cm, minimum width=2cm, ellipse,thick]
+\tikzstyle{arrow} = [->,rounded corners=3pt,-triangle 45]
+
+\node (Genes) [node] at(-5,0) {Genes};
+\node (mRNAs) [node] at( 0,0) {mRNAs};
+\node (Proteins) [node] at( 5,0) {Proteins};
+\node (Degradation) [node] at( 2.5,-3) {Degradation};
+
+\node (Feedback) at(1.2,2) {Feedback control};
+
+\draw [arrow] (Genes) -- node [above, midway] (C) {$\bfC$} (mRNAs);
+\draw [arrow] (mRNAs) -- node [above, midway] (L) {$\bfL$} (Proteins);
+\draw [arrow] (Proteins) -- node [above, midway, xshift = -1mm] (U) {$\bfU$} (Degradation);
+\draw [arrow] (mRNAs) -- node [above, midway, xshift = 1mm] (V) {$\bfV$} (Degradation);
+
+\draw [arrow, dashed] (Proteins) |- (Feedback) -| (C);
+\end{tikzpicture}
+\end{document}

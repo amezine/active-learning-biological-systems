@@ -1,0 +1,91 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{
+    node distance=1cm and 6cm,
+    test/.style={base, diamond, aspect=2, text width=7em,bottom color=green!50!black!20},
+}
+
+\node [base]       (one)   {1};
+\node [term, join] (node1) {Propose one or more models};
+\node [term, join] (node2) {Structural identifiability};
+\node [test, join] (identifiability) {Model(s) identifiable?};
+\node [term]       (node3) {Local sensitivity analysis};
+
+\node [base, right=of one,xshift=1em] (two) {2};
+\node [term, join] (node4) {Design of experiment};
+\node [term, join] (node5) {Experiment};
+\node [term, join] (node6) {Parameter\\estimation};
+\node [term, join] (node7) {Goodness-of-fit test};
+\node [term, join] (node8) {Reject inadequate models};
+\node [test, join] (test2) {At least one model?};
+\node [term]       (node9) {Select the best};
+\node [test,join]  (test3) {Final model chosen?};
+
+\node [base, right=of two, xshift=8em] (root3) {3};
+\node [term, right=of node4 ] (nodes10) {Design of experiment};
+\node [term, join]            (nodes11) {Experiment};
+\node [term, join]            (nodes12) {Parameter\\estimation};
+\node [term, join]            (nodes13) {Goodness-of-fit test};
+\node [test,xshift=8em]     (accuracy)  {Satisfactory estimate?};
+
+\node [term,rounded corners=15pt,bottom color=red!50!black!20] (end) {Final model};
+
+\node [term, right=of nodes10] (nodep10) {Design of experiment};
+\node [term, join]             (nodep11) {Parallel experiments};
+\node [term, join]             (nodep12) {Parameter\\estimation};
+\node [term, join]             (nodep13) {Goodness-of-fit test};
+
+\node [coord, left=of identifiability,xshift=-2em] (corner1)  {};
+\node [coord, right=of two,xshift=2em] (corner2a)  {};
+\node [coord, above=of two,yshift=0.5cm] (corner2b)  {};
+\node [coord, left=of nodes13] (corner4a)  {};
+\node [coord, above=of root3,yshift=0.5cm] (corner4b)  {};
+\node [coord, left =of test3,xshift=-2em] (corner3)  {};
+
+\node [coord, below=of node3,yshift=-0.5cm] (corner3a)  {};
+\node [coord, right=of node3,xshift=0.9em] (corner3b)  {};
+
+\path (identifiability.south) to node [midway, xshift=1em] {\ \  Yes} (node3);
+  \draw [*->,blue!50,rounded corners] (identifiability.south) -- (node3);
+
+\path (identifiability.west) to node [near start, below, xshift=-2em, yshift=-3.5em] { No} (node1);
+  \draw [o->,red,rounded corners] (identifiability.west) -- (corner1) |- (node1);
+
+\path (test2.south) to node [midway, xshift=1em] {\ \  Yes} (node9);
+  \draw [*->,blue!50,rounded corners] (test2.south) -- (node9);
+
+\path (test2.east) to node [near start, xshift=6em, yshift=-7.3em] { No} (one);
+  \draw [o->,red,rounded corners] (test2.east) -| (corner2a) |- (corner2b) -| (one.north);  
+
+\path (test3.west) to node [near start, below, xshift=-1.7em, yshift=-9em] { No} (node4);
+  \draw [o->,red,rounded corners] (test3.west) -- (corner3) |- (node4);
+
+\path (accuracy.north) to node [near start, below, xshift=0.5cm, yshift=-2cm] {\ \  No} (root3);  
+
+\path (test3.east) to node [near start, below, xshift=-1.4cm, yshift=-4cm] { Yes} (root3);
+  \draw [*->,blue!50,rounded corners] (test3.east) -| (corner4a) |- (corner4b) -- (root3);  
+
+\path (root3.west) to node [midway,above,text width=2cm, xshift=-0.3cm, yshift=0.1cm,text centered] {Sequential approach} (nodes10);
+  \draw [->,black,rounded corners] (root3.west) -| (nodes10);
+
+\path (root3.east) to node [midway,above,text width=2cm, xshift=0.3cm, yshift=0.1cm,text centered] {Parallel approach} (nodep10);
+  \draw [->,black,rounded corners] (root3.east) -| (nodep10);  
+
+\path (accuracy.south) to node [midway, xshift=1em] {\ \  Yes} (end);
+
+\draw [->,black,rounded corners] (node3.south) -- (corner3a) -| (corner3b) |- (two.west);
+
+\draw [->,black,rounded corners] (nodep10.south) -- (nodep11.150);
+\draw [->,black,rounded corners] (nodep10.south) -- (nodep11.30);
+
+\draw [black,rounded corners] (nodep11.-150) -- (nodep12.north);
+\draw [black,rounded corners] (nodep11.-30) -- (nodep12.north);
+
+\draw [->,black,rounded corners] (nodes13.south) |- (accuracy.west);
+\draw [->,black,rounded corners] (nodep13.south) |- (accuracy.east);
+
+\draw [o->,red,rounded corners] (accuracy.north) -- (root3.south);
+\draw [*->,blue!50] (accuracy.south) -- (end.north);
+\end{tikzpicture}
+\end{document}

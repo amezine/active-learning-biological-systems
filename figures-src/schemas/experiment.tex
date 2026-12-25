@@ -1,0 +1,46 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{
+    >=triangle 60, 
+    base/.style={draw, circle ,on chain, on grid, align=center, 
+    minimum height=4ex,top color=white, bottom color=gray!50!black!20, font={\sffamily}},
+    input/.style={base, trapezium, trapezium left angle=70, trapezium right angle=110},
+    proc/.style={base, rectangle, text width=9em},
+}
+
+\tikzstyle{system} = [draw, rounded corners,
+    text centered,text width=6em, font=\LARGE,
+    minimum height=5em, minimum width=10em,
+    top color=white,bottom color=gray!50!black!20
+]
+
+\tikzstyle{arrow} = [->,rounded corners=3pt,-triangle 45]
+
+\def\blockdist{2.3}
+\def\edgedist{2.0}
+\def\vedgedist{1.5}
+
+\node (experiment) [system] {$f$};
+\node (left) [system] {$f$};
+
+\node (factor) [draw=none] at (-5.5,0) {Factors};
+\node (obs)    [draw=none] at ( 5.5,0) {Responses};
+\node (factor) [draw=none] at (0,-3.2) {Errors};    
+
+\draw [arrow] (experiment.165) + (-\edgedist,0) node [left] {$u_1$} -- (experiment.165);
+\draw [arrow] (experiment.175) + (-\edgedist,0) node [left] {$u_2$} -- (experiment.175); 
+\draw [dashed,arrow] (experiment.185) + (-\edgedist,0) node [left] {\vdots  } -- (experiment.185); 
+\draw [arrow] (experiment.195) + (-\edgedist,0) node [left] {$u_m$} -- (experiment.195);
+
+\draw [arrow] (experiment.15) -- node [] {} + (\edgedist,0) node[right] {$y_1$};
+\draw [arrow] (experiment.5) -- + (\edgedist,0) node[right] { $y_2$};
+\draw [dashed,arrow] (experiment.-5) -- + (\edgedist,0) node [right] { \vdots};
+\draw [arrow] (experiment.-15) -- + (\edgedist,0) node[right] {$y_n$};
+
+\draw [arrow] (experiment.-127.5) + (0,-\vedgedist) node [below] {$\epsilon_1$} -- (experiment.-127.5);
+\draw [arrow] (experiment.-102.5) + (0,-\vedgedist) node [below] {$\epsilon_2$} -- (experiment.-102.5); 
+\draw [dashed,arrow] (experiment.-77.5) + (0,-\vedgedist) node [below] {\dots  } -- (experiment.-77.5); 
+\draw [arrow] (experiment.-52.5) + (0,-\vedgedist) node [below] {$\epsilon_m$} -- (experiment.-52.5);
+\end{tikzpicture}
+\end{document}

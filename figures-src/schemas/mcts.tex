@@ -1,0 +1,116 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{
+	level distance=7mm,
+	level 1/.style={sibling distance=8mm},
+	every node/.style={gray,thick,inner sep=1pt,font=\scriptsize, rounded corners},
+	every path/.style={gray,thick},
+	intree/.style={draw,circle,gray,thick,inner sep=1pt,minimum width=0.3cm},
+	hitree/.style={draw,circle,black,thick,inner sep=1pt,minimum width=0.3cm},
+	desc/.style={draw,rectangle,black,thick,font=\small,minimum width=2.5cm,minimum height=0.7cm,
+	top color=white, bottom color=gray!50!black!20
+	},
+    >=triangle 45, 
+    node distance=10mm and 70mm
+}
+
+\node [desc] (descent) at (0,0) {Selection};
+\node [hitree] (aa) at (0,-1) {}
+  child {node (ab) [hitree] {}
+    child {node (ad) [intree] {}}
+    child {node (ae) [hitree] {}
+      child {node (ah) [intree] {}}
+      child {node (ai) [hitree] {}}
+    }
+  }
+  child {node (aj) [intree] {}
+  child [missing]
+  child {node (ag) [intree] {}}}
+  child {node (ac) [intree] {}
+    child [missing]
+    child {node (af) [intree] {}}
+  };
+  \draw[black,->] (aa) -- (ab);
+  \draw[black,->] (ab) -- (ae);
+  \draw[black,->] (ae) -- (ai);
+
+\node [desc] (expansion) at (3.5,0) {Expansion};
+\node [intree] (ba) at (3.5,-1) {}
+  child {node (bb) [intree] {}
+    child {node (bd) [intree] {}}
+    child {node (be) [intree] {}
+      child {node (bh) [intree] {}}
+      child {node (bi) [hitree] {}
+        child {node (bj) [hitree] {}}
+        child {node (bk) [hitree] {}}
+      }
+    }
+  }
+  child {node (bm) [intree] {}
+  child [missing]
+  child {node (bg) [intree] {}}}
+  child {node (bc) [intree] {}
+    child [missing]
+    child {node (bf) [intree] {}}
+  };
+  \draw[black] (bi) -- (bj);
+  \draw[black] (bi) -- (bk);
+
+\node [desc] (rollout) at (7,0) {Simulation};
+\node [intree] (ca) at (7,-1) {}
+  child {node (cb) [intree] {}
+    child {node (cd) [intree] {}}
+    child {node (ce) [intree] {}
+      child {node (ch) [intree] {}}
+      child {node (ci) [hitree] {}
+        child {node (cj) [hitree] {}}
+        child {node (ck) [intree] {}}
+      }
+    }
+  }
+  child {node (cm) [intree] {}
+  child [missing]
+  child {node (cg) [intree] {}}}
+  child {node (cc) [intree] {}
+    child [missing]
+    child {node (cf) [intree] {}}
+  };
+  \node (cl) [black, below of=cj,yshift=-5mm] {$\Delta$};
+  \draw[black,->] (ci) -- (cj);
+  \draw[decorate,decoration=snake,->,black] (cj)--(cl);
+
+\node [desc,minimum width=3.2cm,] (backprop) at (10.5,0) {Backpropagation};
+\node [hitree] (da) at (10.5,-1) {$\Delta$}
+  child {node (db) [hitree] {$\Delta$}
+    child {node (dd) [intree] {}}
+    child {node (de) [hitree] {$\Delta$}
+      child {node (dh) [intree] {}}
+      child {node (di) [hitree] {$\Delta$}
+        child {node (dj) [hitree] {$\Delta$}}
+        child {node (dk) [intree] {}}
+      }
+    }
+  }
+  child {node (cm) [intree] {}
+  child [missing]
+  child {node (cg) [intree] {}}}
+  child {node (cc) [intree] {}
+    child [missing]
+    child {node (cf) [intree] {}}
+  };
+
+  \draw[black,->] (db) -- (da);
+  \draw[black,->] (de) -- (db);
+  \draw[black,->] (di) -- (de);
+  \draw[black,->] (dj) -- (di);
+
+\draw[black,->] (descent) -- (expansion);
+\draw[black,->] (expansion) -- (rollout);
+\draw[black,->] (rollout) -- (backprop);
+
+\node [black,inner sep=2pt,font=\small] (simulation) at (5.25,-6) {Repeat until the stopping condition is met};
+\draw[black,->,rounded corners] (simulation.west) -| (-2.2,0) -- (descent.west);
+\draw[black,->,rounded corners] (backprop.east) --  (12.7,0) |- (simulation.east);
+\end{tikzpicture}
+\end{document}

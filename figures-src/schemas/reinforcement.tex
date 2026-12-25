@@ -1,0 +1,23 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{node distance=10mm and 50mm}
+
+\tikzstyle{state} = [draw, text centered, minimum height=3em, minimum width=3em, circle]
+\tikzstyle{label} = [above,black]
+\tikzstyle{arrow} = [->,rounded corners=3pt,-triangle 45]
+
+\node[draw,,top color=white, bottom color=gray!50!black!20,minimum width=3cm,minimum height=1cm,rounded corners] (A) at(0,0) {Agent};
+\node[draw,,top color=white, bottom color=gray!50!black!20,minimum width=3cm,minimum height=1cm,rounded corners] (E) at(5,0) {Environment};
+
+\node[label=above:{label}] (etat) at ($(A)!0.5!(E)$) {state};
+\node[] (centre) at ($(A)!0.5!(E)$) {};
+
+\node[above=of centre] (corner1) {action} ;
+\node[below=of centre] (corner2) {reward} ;
+
+\draw[arrow,color=red]  (E) -- (A);
+\draw[arrow,color=blue] (A) |- (corner1) -| (E);
+\draw[arrow,color=red]  (E) |- (corner2) -| (A);
+\end{tikzpicture}
+\end{document}

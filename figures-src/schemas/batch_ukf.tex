@@ -1,0 +1,30 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+\tikzset{
+node distance=10mm and 30mm,
+etc/.style={on chain},
+input/.style={on chain},
+output/.style={on chain},
+}
+
+\tikzstyle{arrow} = [->,rounded corners=3pt,-triangle 45]
+
+\tikzstyle{system} = [term,
+text width=1cm,
+minimum height=0.8cm, minimum width=1cm]
+
+\node [system] (UKF0) {UKF};
+\node [left=of UKF0.east,xshift=8mm] (prior0) {};
+\node [right=of UKF0.west] (UKF1) {};
+
+\node [above=of UKF0] (data0) {$\displaystyle\mathop{\cup}_{e=1}^n T_K^e,\data_{\bfs_n}$};
+
+\node [below=of UKF0] (model0) {$\model_{\bfs_n}$};
+
+\draw [arrow] (prior0) -- (UKF0) node[above,midway,black] (prior0) {$p(\bftheta)$} node[below,midway] {$\bfx_0$};
+\draw [arrow] (UKF0) -- (UKF1) node[above,midway,black] (prior1) {$p(\bftheta|_{\data_{\bfs_n}})$};
+\draw [arrow] (data0) -- (UKF0);
+\draw [arrow] (model0) -- (UKF0);
+\end{tikzpicture}
+\end{document}
