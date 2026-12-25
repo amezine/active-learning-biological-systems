@@ -37,12 +37,6 @@ To publish a new version, create a release on GitHub with a tag such as `v1.1.0`
 
 [CC BY 4.0](LICENSE), except for the images and files by other people listed in [LICENSE-EXCEPTIONS.md](LICENSE-EXCEPTIONS.md). That file is also shown in the book, on the page "License and exceptions".
 
-## Formulas
-
-Inline formulas are written `` $`x^2`$ `` and displayed formulas go in a ` ```math ` block, the syntax that GitHub and GitLab also read. Equation numbers are written with `\tag{}`.
-
-Activation terms are written in `\color{#2F6B9A}` (steel blue) and inhibition terms in `\color{#B0483A}` (brick red). `theme/thesis.css` replaces them with lighter shades on the dark themes, and `figures-src/preamble.tex` defines the same two colors for the figures. To change a color, change it in these three places.
-
 ## Rebuild a figure
 
 Edit `figures-src/schemas/<name>.tex`, then:
