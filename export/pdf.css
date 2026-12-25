@@ -1,0 +1,15 @@
+/* Added to the print page of the book when it is saved as a PDF */
+@page { size: A4; }
+:root { --content-max-width: none; }
+.content main { max-width: none; margin: 0; }
+.table, .algorithm, .math-display { overflow: visible; }
+.correction, .notice, .math-display, .table tr { break-inside: avoid; }
+.table > p { break-after: avoid; break-inside: avoid; }
+a.header { color: inherit !important; }
+.export-toc h1 { margin-top: 0; }
+.export-toc p { display: flex; align-items: baseline; margin: 0.35em 0; }
+.export-toc p.part { font-weight: 600; margin-top: 1.2em; }
+.export-toc p.section { padding-left: 1.6em; font-size: 0.92em; margin: 0.15em 0; }
+.export-toc a { color: inherit !important; }
+.export-toc .dots { flex: 1; margin: 0 0.5em; border-bottom: 1px dotted #999; min-width: 2em; }
+.export-toc .page-number { min-width: 1.8em; text-align: right; }

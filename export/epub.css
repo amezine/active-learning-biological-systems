@@ -1,0 +1,34 @@
+/* Styles of the EPUB. Kept simple, because e-readers support only part of CSS. */
+body { line-height: 1.5; margin: 0 2%; }
+h1, h2, h3, h4, h5, h6 { line-height: 1.25; text-align: left; page-break-after: avoid; break-after: avoid; }
+img { max-width: 100%; height: auto; }
+a { text-decoration: none; }
+
+.epigraph { margin: 1.5em 0 2em 25%; text-align: right; font-size: 0.95em; }
+.notice { border: 1px solid #4183c4; border-left-width: 6px; padding: 0.3em 1em; margin: 1.5em 0; }
+
+figure { margin: 1.5em 0; text-align: center; }
+figure img { background: #fff; }
+figcaption, .table > p { font-size: 0.9em; text-align: center; }
+
+.table { margin: 1.5em 0; overflow-x: auto; }
+table { border-collapse: collapse; margin: 0.6em auto; font-size: 0.9em; }
+th, td { border: 1px solid #999; padding: 3px 8px; }
+tr.ours-competition { background: #f8d0d0; color: #000; }
+tr.ours-eden { background: #cfead5; color: #000; }
+
+svg.math { max-width: 100%; }
+.math-display { margin: 1em 0; text-align: center; }
+.math-display svg.math { height: auto; }
+.math-display .tag { margin-left: 1.5em; white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+
+.algorithm { border: 1px solid #999; border-top-width: 3px; border-bottom-width: 3px; padding: 0.3em 1em 0.8em; margin: 1.5em 0; }
+.algorithm ul { list-style: none; padding-left: 0; margin: 0.3em 0; }
+.algorithm ul ul { border-left: 1px solid #999; margin-left: 0.3em; padding-left: 0.9em; }
+
+.definition { border-left: 4px solid #4183c4; padding: 0.1em 1em; margin: 1.5em 0; }
+.correction blockquote { border-left: 4px solid #8250df; margin: 1em 0 1.5em; padding: 0.1em 0 0.1em 1em; font-size: 0.95em; }
+.correction blockquote > p:first-child { color: #8250df; }
+.reference { padding-left: 2em; text-indent: -2em; }
+nav ol { list-style: none; padding-left: 1.2em; }

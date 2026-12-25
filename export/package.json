@@ -1,0 +1,12 @@
+{
+  "name": "thesis-book-export",
+  "description": "Builds the PDF and the EPUB of the book from the mdBook output",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node export.mjs" },
+  "dependencies": {
+    "mathjax-full": "3.2.2",
+    "pdf-lib": "1.17.1",
+    "playwright-core": "1.63.0"
+  }
+}

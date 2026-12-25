@@ -1,0 +1,50 @@
+# Builds the PDF and the EPUB of the book.
+# For a release, adds both files to it. For a pull request, keeps them as an
+# artifact of the run, to look at them before merging.
+name: Build the PDF and the EPUB
+
+on:
+  release:
+    types: [published]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      MDBOOK_VERSION: 0.5.4
+      MDBOOK_SHA256: 3f28de05dafca9d0f2eab99c662116b0e37b89b1d96a08f8f430b9eeae958cd7
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install mdBook
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/mdbook.tar.gz" "https://github.com/rust-lang/mdBook/releases/download/v${MDBOOK_VERSION}/mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
+          echo "${MDBOOK_SHA256}  $RUNNER_TEMP/mdbook.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/mdbook.tar.gz" -C "$RUNNER_TEMP"
+      - name: Build the book
+        run: '"$RUNNER_TEMP/mdbook" build'
+      - name: Build the PDF and the EPUB
+        working-directory: export
+        run: |
+          npm ci
+          version="${TAG#v}"
+          node export.mjs --version "${version:-draft}"
+      - name: Keep the files with this run
+        if: github.event_name != 'release'
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdf-and-epub
+          path: export/dist/*
+          retention-days: 14
+      - name: Add the files to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" export/dist/*.pdf export/dist/*.epub --clobber
