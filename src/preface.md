@@ -10,13 +10,17 @@ It is an English translation of my PhD thesis, *Conduite d'expériences par appr
 
 </div>
 
+New to the subject? [The thesis in brief](in-brief.md) explains the problem, the idea and the main result in plain words.
+
 | | |
 |:--|:--|
 | **Original title** | *Conduite d'expériences par apprentissage actif pour l'identification de systèmes dynamiques biologiques* |
 | **Author** | Adel Mezine |
 | **Degree** | PhD in Computer Science, Université Paris-Saclay, prepared at Université d'Évry Val d'Essonne |
 | **Defended** | 11 October 2016, Évry, France |
-| **National thesis number (NNT)** | 2016SACLE030 |
+| **National thesis number (NNT)** | [2016SACLE030](https://theses.fr/2016SACLE030) |
+
+You can also [download the book](https://github.com/amezine/active-learning-biological-systems/releases/latest) as a PDF or an EPUB, to read it offline.
 
 ## Notes
 
@@ -33,4 +37,4 @@ This translation is available under the [CC BY 4.0](https://creativecommons.org/
 
 To cite this work, please refer to the original manuscript:
 
-> Adel Mezine. *Conduite d'expériences par apprentissage actif pour l'identification de systèmes dynamiques biologiques*. PhD thesis, Université Paris-Saclay, 2016. In French. NNT: 2016SACLE030.
+> Adel Mezine. *Conduite d'expériences par apprentissage actif pour l'identification de systèmes dynamiques biologiques*. PhD thesis, Université Paris-Saclay, 2016. In French. NNT: 2016SACLE030. <https://theses.fr/2016SACLE030>

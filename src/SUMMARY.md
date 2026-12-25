@@ -1,6 +1,7 @@
 # Summary
 
 [About this translation](preface.md)
+[The thesis in brief](in-brief.md)
 [Introduction](introduction.md)
 
 # Part I. Background and state of the art
