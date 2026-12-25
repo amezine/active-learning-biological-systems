@@ -18,13 +18,13 @@
 		\node [circle,minimum size=0.15] (2) at(2,2) {};
 		\node [circle,minimum size=0.15] (3) at(4,5) {};
 
-		\draw[->, blue,-triangle 45]
+		\draw[->, activationcolor,-triangle 45]
 			(1) to[out=70,in=0] (3);
-		\draw[-|, red]
+		\draw[-|, inhibitioncolor]
 			(2) to[out=-60,in=240] (1);
-		\draw[->, blue,-triangle 45]
+		\draw[->, activationcolor,-triangle 45]
 			(3) to[in=110,out=-180] (2);
-		\draw[->, blue,-triangle 45]
+		\draw[->, activationcolor,-triangle 45]
 			(2) to[in=-70,out=0] (3);
 		\fill[black]
 			(1) + (0.1,0) node[right,scale=.7]{\bf Gene 1}

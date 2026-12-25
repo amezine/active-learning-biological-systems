@@ -88,9 +88,9 @@ Proteins can play different roles within the cell. They can act as receptors in 
 ```math
 G=\left(
     \begin{array}{ccc}
-        0 & 0 & \textcolor{blue}{1} \\
-        \textcolor{red}{-1} & 0 & \textcolor{blue}{1} \\
-        0 & \textcolor{blue}{1} & 0
+        0 & 0 & \textcolor{#2F6B9A}{1} \\
+        \textcolor{#B0483A}{-1} & 0 & \textcolor{#2F6B9A}{1} \\
+        0 & \textcolor{#2F6B9A}{1} & 0
     \end{array}
 \right)
 ```

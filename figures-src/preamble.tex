@@ -103,21 +103,24 @@
 \definecolor{green}{rgb}{0.0, 0.5, 0.0}
 \definecolor{blue}{rgb}{0.0, 0.5, 1.0}
 \definecolor{red}{rgb}{1.0, 0.13, 0.32}
+% Activation and inhibition: the same colors as in the equations of the book
+\definecolor{activationcolor}{HTML}{2F6B9A}
+\definecolor{inhibitioncolor}{HTML}{B0483A}
 \pgfmathdeclarefunction{gauss}{2}{
   \pgfmathparse{1/(#2*sqrt(2*pi))*exp(-((x-#1)^2)/(2*#2^2))}
 }
 \newcommand{\citationChap}[2]{\epigraph{\og \textit{#1} \fg{}}{#2}}
 \newcommand{\GP}[3]{{g^{+}_{#2,#1}}(p_{#2}^{#3})}
 \newcommand{\GM}[3]{{g^{-}_{#2,#1}}(p_{#2}^{#3})}
-\newcommand{\HP}[2]{{\color{blue} g^{+}_{#2,#1}}(x_{p_#2})}
-\newcommand{\HM}[2]{{\color{red} g^{-}_{#2,#1}}(x_{p_#2})}
+\newcommand{\HP}[2]{{\color{activationcolor} g^{+}_{#2,#1}}(x_{p_#2})}
+\newcommand{\HM}[2]{{\color{inhibitioncolor} g^{-}_{#2,#1}}(x_{p_#2})}
 \newcommand{\hp}[2]{
-    \left[{\color{blue}
+    \left[{\color{activationcolor}
         \frac{p_{#1}^{h_{{#1}{#2}}}}{{K_{{#1}{#2}}}^{h_{{#1}{#2}}}+p_{#1}^{h_{{#1}{#2}}}}}
     \right]
 }
 \newcommand{\hm}[2]{
-    \left[{\color{red}
+    \left[{\color{inhibitioncolor}
         \frac{{K_{{#1}{#2}}}^{h_{{#1}{#2}}}}{{K_{{#1}{#2}}}^{h_{{#1}{#2}}}+p_{#1}^{h_{{#1}{#2}}}}}
     \right]
 }
