@@ -334,39 +334,39 @@ We consider one of the models proposed in the framework of DREAM7. [Figure 7.10]
 ```math
 \left\{
   \begin{array}{rcl}
-    \dot{r_{1}} & = & \gamma_{1}.\left[{\color{blue}
+    \dot{r_{1}} & = & \gamma_{1}.\left[{\color{#2F6B9A}
         \frac{p_{1}^{h_{{1}{1}}}}{{K_{{1}{1}}}^{h_{{1}{1}}}+p_{1}^{h_{{1}{1}}}}}
-    \right].\left[{\color{red}
+    \right].\left[{\color{#B0483A}
         \frac{{K_{{2}{1}}}^{h_{{2}{1}}}}{{K_{{2}{1}}}^{h_{{2}{1}}}+p_{2}^{h_{{2}{1}}}}}
-    \right].\left[{\color{red}
+    \right].\left[{\color{#B0483A}
         \frac{{K_{{6}{1}}}^{h_{{6}{1}}}}{{K_{{6}{1}}}^{h_{{6}{1}}}+p_{6}^{h_{{6}{1}}}}}
     \right] - r_{1}\\
-    \dot{r_{2}} & = & \gamma_{2}.\left[{\color{blue}
+    \dot{r_{2}} & = & \gamma_{2}.\left[{\color{#2F6B9A}
         \frac{p_{1}^{h_{{1}{2}}}}{{K_{{1}{2}}}^{h_{{1}{2}}}+p_{1}^{h_{{1}{2}}}}}
-    \right].\left[{\color{red}
+    \right].\left[{\color{#B0483A}
         \frac{{K_{{3}{2}}}^{h_{{3}{2}}}}{{K_{{3}{2}}}^{h_{{3}{2}}}+p_{3}^{h_{{3}{2}}}}}
     \right] - r_{2}        \\
-    \dot{r_{3}} & = & \gamma_{3}.\left[{\color{blue}
+    \dot{r_{3}} & = & \gamma_{3}.\left[{\color{#2F6B9A}
         \frac{p_{4}^{h_{{4}{3}}}}{{K_{{4}{3}}}^{h_{{4}{3}}}+p_{4}^{h_{{4}{3}}}}}
-    \right].\left[{\color{red}
+    \right].\left[{\color{#B0483A}
         \frac{{K_{{5}{3}}}^{h_{{5}{3}}}}{{K_{{5}{3}}}^{h_{{5}{3}}}+p_{5}^{h_{{5}{3}}}}}
     \right] - r_{3}        \\
-    \dot{r_{4}} & = & \gamma_{4}.\left[{\color{blue}
+    \dot{r_{4}} & = & \gamma_{4}.\left[{\color{#2F6B9A}
         \frac{p_{9}^{h_{{9}{4}}}}{{K_{{9}{4}}}^{h_{{9}{4}}}+p_{9}^{h_{{9}{4}}}}}
     \right] - r_{4}                  \\
-    \dot{r_{5}} & = & \gamma_{5}.\left[{\color{blue}
+    \dot{r_{5}} & = & \gamma_{5}.\left[{\color{#2F6B9A}
         \frac{p_{8}^{h_{{8}{5}}}}{{K_{{8}{5}}}^{h_{{8}{5}}}+p_{8}^{h_{{8}{5}}}}}
     \right] - r_{5}                  \\
     \dot{r_{6}} & = & \gamma_{6} - r_{6}                            \\
-    \dot{r_{7}} & = & \gamma_{7}.\left[{\color{blue}
+    \dot{r_{7}} & = & \gamma_{7}.\left[{\color{#2F6B9A}
         \frac{p_{6}^{h_{{6}{7}}}}{{K_{{6}{7}}}^{h_{{6}{7}}}+p_{6}^{h_{{6}{7}}}}}
     \right] - r_{7}                  \\
-    \dot{r_{8}} & = & \gamma_{8}.\left[{\color{blue}
+    \dot{r_{8}} & = & \gamma_{8}.\left[{\color{#2F6B9A}
         \frac{p_{6}^{h_{{6}{8}}}}{{K_{{6}{8}}}^{h_{{6}{8}}}+p_{6}^{h_{{6}{8}}}}}
-    \right].\left[{\color{red}
+    \right].\left[{\color{#B0483A}
         \frac{{K_{{7}{8}}}^{h_{{7}{8}}}}{{K_{{7}{8}}}^{h_{{7}{8}}}+p_{7}^{h_{{7}{8}}}}}
     \right] - r_{8}        \\
-    \dot{r_{9}} & = & \gamma_{9}.\left[{\color{red}
+    \dot{r_{9}} & = & \gamma_{9}.\left[{\color{#B0483A}
         \frac{{K_{{9}{9}}}^{h_{{9}{9}}}}{{K_{{9}{9}}}^{h_{{9}{9}}}+p_{9}^{h_{{9}{9}}}}}
     \right] - r_{9}                  \\
     \dot{p_{i}} & = & \rho_{i}.r_{i} - k_p.p_{i},\text{ }\forall i \in \{1,\dots,9\}\\
@@ -522,15 +522,15 @@ Since each of these three types of perturbations can target all 9 genes, there a
 ```math
 \left\{
   \begin{array}{rcl}
-    \dot{r_{1}} & = & u_{ko_1}.\gamma_{1}.{\color{blue} g^{+}_{1,1}}(x_{p_1}).{\color{red} g^{-}_{1,2}}(x_{p_2}).{\color{red} g^{-}_{1,6}}(x_{p_6}) - u_{kd_1}.r_{1}\\
-    \dot{r_{2}} & = & u_{ko_2}.\gamma_{2}.{\color{blue} g^{+}_{2,1}}(x_{p_1}).{\color{red} g^{-}_{2,3}}(x_{p_3}) - u_{kd_2}.r_{2}          \\
-    \dot{r_{3}} & = & u_{ko_3}.\gamma_{3}.{\color{blue} g^{+}_{3,4}}(x_{p_4}).{\color{red} g^{-}_{3,5}}(x_{p_5}) - u_{kd_3}.r_{3}          \\
-    \dot{r_{4}} & = & u_{ko_4}.\gamma_{4}.{\color{blue} g^{+}_{4,9}}(x_{p_9}) - u_{kd_4}.r_{4}                    \\
-    \dot{r_{5}} & = & u_{ko_5}.\gamma_{5}.{\color{blue} g^{+}_{5,8}}(x_{p_8}) - u_{kd_5}.r_{5}                    \\
+    \dot{r_{1}} & = & u_{ko_1}.\gamma_{1}.{\color{#2F6B9A} g^{+}_{1,1}}(x_{p_1}).{\color{#B0483A} g^{-}_{1,2}}(x_{p_2}).{\color{#B0483A} g^{-}_{1,6}}(x_{p_6}) - u_{kd_1}.r_{1}\\
+    \dot{r_{2}} & = & u_{ko_2}.\gamma_{2}.{\color{#2F6B9A} g^{+}_{2,1}}(x_{p_1}).{\color{#B0483A} g^{-}_{2,3}}(x_{p_3}) - u_{kd_2}.r_{2}          \\
+    \dot{r_{3}} & = & u_{ko_3}.\gamma_{3}.{\color{#2F6B9A} g^{+}_{3,4}}(x_{p_4}).{\color{#B0483A} g^{-}_{3,5}}(x_{p_5}) - u_{kd_3}.r_{3}          \\
+    \dot{r_{4}} & = & u_{ko_4}.\gamma_{4}.{\color{#2F6B9A} g^{+}_{4,9}}(x_{p_9}) - u_{kd_4}.r_{4}                    \\
+    \dot{r_{5}} & = & u_{ko_5}.\gamma_{5}.{\color{#2F6B9A} g^{+}_{5,8}}(x_{p_8}) - u_{kd_5}.r_{5}                    \\
     \dot{r_{6}} & = & u_{ko_6}.\gamma_{6} - u_{kd_6}.r_{6}                                    \\
-    \dot{r_{7}} & = & u_{ko_7}.\gamma_{7}.{\color{blue} g^{+}_{7,6}}(x_{p_6}) - u_{kd_7}.r_{7}                    \\
-    \dot{r_{8}} & = & u_{ko_8}.\gamma_{8}.{\color{blue} g^{+}_{8,6}}(x_{p_6}).{\color{red} g^{-}_{8,7}}(x_{p_7}) - u_{kd_8}.r_{8}          \\
-    \dot{r_{9}} & = & u_{ko_9}.\gamma_{9}.{\color{red} g^{-}_{9,9}}(x_{p_9}) - u_{kd_9}.r_{9}                       \\
+    \dot{r_{7}} & = & u_{ko_7}.\gamma_{7}.{\color{#2F6B9A} g^{+}_{7,6}}(x_{p_6}) - u_{kd_7}.r_{7}                    \\
+    \dot{r_{8}} & = & u_{ko_8}.\gamma_{8}.{\color{#2F6B9A} g^{+}_{8,6}}(x_{p_6}).{\color{#B0483A} g^{-}_{8,7}}(x_{p_7}) - u_{kd_8}.r_{8}          \\
+    \dot{r_{9}} & = & u_{ko_9}.\gamma_{9}.{\color{#B0483A} g^{-}_{9,9}}(x_{p_9}) - u_{kd_9}.r_{9}                       \\
     \dot{p_{i}} & = & u_{rbs_i}.u_{ko_i}\rho_{i}.r_{i} - k_p.p_{i},\text{ }\forall i \in \{1,\dots,9\}\\
         r_i(0)  & = & 0,\text{ }\forall i  \in \{1,\dots,9\} \\
         p_i(0)  & = & 1,\text{ }\forall i  \in \{1,\dots,9\}

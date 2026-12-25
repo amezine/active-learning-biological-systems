@@ -41,6 +41,8 @@ To publish a new version, create a release on GitHub with a tag such as `v1.1.0`
 
 Inline formulas are written `` $`x^2`$ `` and displayed formulas go in a ` ```math ` block, the syntax that GitHub and GitLab also read. Equation numbers are written with `\tag{}`.
 
+Activation terms are written in `\color{#2F6B9A}` (steel blue) and inhibition terms in `\color{#B0483A}` (brick red). `theme/thesis.css` replaces them with lighter shades on the dark themes, and `figures-src/preamble.tex` defines the same two colors for the figures. To change a color, change it in these three places.
+
 ## Rebuild a figure
 
 Edit `figures-src/schemas/<name>.tex`, then:

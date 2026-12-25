@@ -31,14 +31,14 @@ The evolution of the system is described by a system of ordinary differential eq
 \left\{
   \begin{array}{rcl}
         \dot{r_{1}} & = & \gamma_{1} - k_{r_{1}} \cdot r_{1}\\
-        \dot{r_{2}} & = & \gamma_{2} \cdot \left[{\color{blue}
+        \dot{r_{2}} & = & \gamma_{2} \cdot \left[{\color{#2F6B9A}
         \frac{p_{2}^{h_{{2}{2}}}}{{K_{{2}{2}}}^{h_{{2}{2}}}+p_{2}^{h_{{2}{2}}}}}
-    \right] \cdot \left[{\color{blue}
+    \right] \cdot \left[{\color{#2F6B9A}
         \frac{p_{1}^{h_{{1}{2}}}}{{K_{{1}{2}}}^{h_{{1}{2}}}+p_{1}^{h_{{1}{2}}}}}
     \right] - k_{r_{2}} \cdot r_{2} \\
-        \dot{r_{3}} & = & \gamma_{3} \cdot \left[{\color{blue}
+        \dot{r_{3}} & = & \gamma_{3} \cdot \left[{\color{#2F6B9A}
         \frac{p_{1}^{h_{{1}{3}}}}{{K_{{1}{3}}}^{h_{{1}{3}}}+p_{1}^{h_{{1}{3}}}}}
-    \right] \cdot \left[{\color{red}
+    \right] \cdot \left[{\color{#B0483A}
         \frac{{K_{{2}{3}}}^{h_{{2}{3}}}}{{K_{{2}{3}}}^{h_{{2}{3}}}+p_{2}^{h_{{2}{3}}}}}
     \right] - k_{r_{3}} \cdot r_{3} \\
         \dot{p_{1}} & = & \rho_{1} \cdot r_{1} - k_{p_{1}} \cdot p_{1}\\
@@ -113,15 +113,15 @@ To take advantage of the data observed under the influence of the chosen perturb
   \begin{array}{rcl}
         \dot{r_{1}} & = & u_1^{ko}.\gamma_{1} - k_{r_{1}}.r_{1}\\
         \dot{p_{1}} & = & u_1^{ko}.\rho_{1}.r_{1} - k_{p_{1}}.p_{1}\\
-        \dot{r_{2}} & = & u_2^{ko}.\gamma_{2}.\left[{\color{blue}
+        \dot{r_{2}} & = & u_2^{ko}.\gamma_{2}.\left[{\color{#2F6B9A}
         \frac{p_{2}^{h_{{2}{2}}}}{{K_{{2}{2}}}^{h_{{2}{2}}}+p_{2}^{h_{{2}{2}}}}}
-    \right].\left[{\color{blue}
+    \right].\left[{\color{#2F6B9A}
         \frac{p_{1}^{h_{{1}{2}}}}{{K_{{1}{2}}}^{h_{{1}{2}}}+p_{1}^{h_{{1}{2}}}}}
     \right] - k_{r_{2}}.r_{2} \\
         \dot{p_{2}} & = & u_2^{ko}.\rho_{2}.r_{2} - k_{p_{2}}.p_{2}\\
-        \dot{r_{3}} & = & u_3^{ko}.\gamma_{3}.\left[{\color{blue}
+        \dot{r_{3}} & = & u_3^{ko}.\gamma_{3}.\left[{\color{#2F6B9A}
         \frac{p_{1}^{h_{{1}{3}}}}{{K_{{1}{3}}}^{h_{{1}{3}}}+p_{1}^{h_{{1}{3}}}}}
-    \right].\left[{\color{red}
+    \right].\left[{\color{#B0483A}
         \frac{{K_{{2}{3}}}^{h_{{2}{3}}}}{{K_{{2}{3}}}^{h_{{2}{3}}}+p_{2}^{h_{{2}{3}}}}}
     \right] - k_{r_{3}}.r_{3}\\
         \dot{p_{3}} & = & u_3^{ko}.\rho_{3}.r_{3} - k_{p_{3}}.p_{3}\\
