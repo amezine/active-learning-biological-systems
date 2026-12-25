@@ -53,7 +53,8 @@ The evolution of the system is described by a system of ordinary differential eq
 
 <div class="correction" id="corr-3a">
 
-> [!IMPORTANT]
+> **Erratum**
+>
 > **Correction 3 (not in the original).**
 > In the equation of $`\dot{r_3}`$, the inhibition term (in red) of the original is $`\frac{K_{13}^{h_{13}}}{K_{13}^{h_{13}}+p_{1}^{h_{13}}}`$, which makes gene 1 the inhibitor of gene 3. It is now $`\frac{K_{23}^{h_{23}}}{K_{23}^{h_{23}}+p_{2}^{h_{23}}}`$, because the text and [Figure 5.1](#fig-toypb) both state that gene 2 inhibits gene 3.
 >
@@ -133,7 +134,8 @@ To take advantage of the data observed under the influence of the chosen perturb
 
 <div class="correction" id="corr-3b">
 
-> [!IMPORTANT]
+> **Erratum**
+>
 > **Correction 3 (not in the original).**
 > As in [(5.1)](#eq-toypb), the inhibition term of $`\dot{r_3}`$ now depends on $`p_2`$, $`K_{23}`$ and $`h_{23}`$. The original has $`p_1`$, $`K_{13}`$ and $`h_{13}`$.
 >
@@ -143,7 +145,8 @@ To take advantage of the data observed under the influence of the chosen perturb
 
 <div class="correction" id="corr-8">
 
-> [!IMPORTANT]
+> **Erratum**
+>
 > **Correction 8 (not in the original).**
 > In the paragraph before (5.5), for the case where no gene is targeted, the original sets $`\mathbf{u}^{ko}(t) = 0`$. It is now $`\mathbf{u}^{ko}(t) = \mathbf{1}`$ (all the components equal to 1): in (5.5), the value 0 would knock out every gene. [Section 6.2.1](chapter-6-eden.md#eq-system_fusion) also uses the value 1.
 >

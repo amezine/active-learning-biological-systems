@@ -186,7 +186,8 @@ Unfortunately, in practice, the nonlinearity of some models makes the approximat
 
 <div class="correction" id="corr-2">
 
-> [!IMPORTANT]
+> **Erratum**
+>
 > **Correction 2 (not in the original).**
 > In the third line, for $`i = L+1\dots 2L`$, the original has a plus sign. It is now a minus sign: the sigma points are placed symmetrically on both sides of the mean, as written with $`\pm`$ in Algorithm 1.
 >
@@ -312,7 +313,8 @@ More precisely, the algorithm can be broken down into a number of operations des
 
 <div class="correction" id="corr-1">
 
-> [!IMPORTANT]
+> **Erratum**
+>
 > **Correction 1 (not in the original).**
 > In step 3, the original reads $`\boldsymbol{\theta}_r=\boldsymbol{\theta}_m+\alpha(\boldsymbol{\theta}_m-\boldsymbol{\theta}_r)`$. The last term is now $`\boldsymbol{\theta}_h`$, the point being reflected, as in [Figure 2.2](#fig-simplex) and [Figure 2.3](#fig-nelder_mead).
 >
@@ -348,7 +350,8 @@ Nelder-Mead has the advantage of being a *derivative-free* method, meaning that 
 
 <div class="correction" id="corr-6">
 
-> [!IMPORTANT]
+> **Erratum**
+>
 > **Correction 6 (not in the original).**
 > After the test "$`f_c < f_h`$?", "Yes" and "No" are swapped in the original figure. "Yes" now leads to the replacement of $`\boldsymbol{\theta}_h`$ with $`\boldsymbol{\theta}_c`$ and "No" to the shrink step, as in step 3.b of the text.
 >

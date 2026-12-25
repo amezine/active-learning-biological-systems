@@ -31,7 +31,8 @@ p(\theta|y) &=  \frac{p(y|\theta)p(\theta)}{p(y)} \tag{A.1} \\
 
 <div class="correction" id="corr-5">
 
-> [!IMPORTANT]
+> **Erratum**
+>
 > **Correction 5 (not in the original).**
 > In (A.2), the denominator of the original is $`\int_{\theta} p(y|\theta)d\theta`$. The factor $`p(\theta)`$ was missing: the denominator is $`p(y)`$, the integral over $`\theta`$ of the joint density $`p(y|\theta)p(\theta)`$.
 >
