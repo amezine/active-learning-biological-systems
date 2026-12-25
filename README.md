@@ -1,7 +1,7 @@
 # Active learning for biological systems
 English translation of my PhD thesis (Université Paris-Saclay, 2016): active learning for the design of experiments to identify biological dynamical systems. Built with mdBook.
 
-The original thesis, *Conduite d'expériences par apprentissage actif pour l'identification de systèmes dynamiques biologiques* (NNT 2016SACLE030), is in French and is the only official version. Read the translation on [its website](https://amezine.github.io/active-learning-biological-systems/), or here on GitHub, starting with the [preface](src/preface.md) or the [table of contents](src/SUMMARY.md).
+The original thesis, *Conduite d'expériences par apprentissage actif pour l'identification de systèmes dynamiques biologiques* ([NNT 2016SACLE030](https://theses.fr/2016SACLE030)), is in French and is the only official version. Read the translation on [its website](https://amezine.github.io/active-learning-biological-systems/), or here on GitHub, starting with the [preface](src/preface.md) or the [table of contents](src/SUMMARY.md).
 
 ## Build
 
