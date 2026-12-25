@@ -15,7 +15,7 @@ Each change on the `main` branch rebuilds the website and publishes it on GitHub
 ## Files
 
 - `src/`: one Markdown file per chapter. `preface.md` is the first page, `SUMMARY.md` the table of contents.
-- `src/corrections.md`: the list of the corrections to the original. Each corrected equation also has a note, written as an mdBook `> [!IMPORTANT]` block.
+- `src/corrections.md`: the list of the corrections to the original. Each corrected equation or figure also has a note titled "Erratum": a quote block whose first line is `> **Erratum**`, inside a `<div class="correction">`.
 - `src/images/`: the figures (SVG, and PNG or JPG for photographs).
 - `src/katex/`: a local copy of KaTeX, which draws the formulas, also offline.
 - `theme/`: the stylesheet and the lines that load KaTeX.

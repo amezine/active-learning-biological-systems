@@ -381,7 +381,8 @@ We consider one of the models proposed in the framework of DREAM7. [Figure 7.10]
 
 <div class="correction" id="corr-4">
 
-> [!IMPORTANT]
+> **Erratum**
+>
 > **Correction 4 (not in the original).**
 > In the equation of $`\dot{r_1}`$, the original has the activation term $`\frac{p_{2}^{h_{21}}}{K_{21}^{h_{21}}+p_{2}^{h_{21}}}`$ for the action of gene 2 on gene 1. It is now the inhibition term $`\frac{K_{21}^{h_{21}}}{K_{21}^{h_{21}}+p_{2}^{h_{21}}}`$, because [Figure 7.10](#fig-dream7_model1), [Figure 7.14](#fig-graph_level) and the system [(7.5)](#eq-dream7_model1_perturbable) all describe an inhibition.
 >
@@ -542,7 +543,8 @@ Since each of these three types of perturbations can target all 9 genes, there a
 
 <div class="correction" id="corr-9b">
 
-> [!IMPORTANT]
+> **Erratum**
+>
 > **Correction 9 (not in the original).**
 > In $`g_{i,j}`$, gene $`i`$ is regulated by gene $`j`$. The original applies these functions to the protein of the regulated gene, $`g_{i,j}(x_{p_i})`$. They now apply to the protein of the regulator, $`g_{i,j}(x_{p_j})`$, as in [(7.4)](#eq-dream7_model1).
 >

@@ -254,7 +254,8 @@ f(u_m,\hat{\boldsymbol{\theta}}) + \sum_{k=1}^{d}{\frac{\partial f(u_m,\boldsymb
 
 <div class="correction" id="corr-7">
 
-> [!IMPORTANT]
+> **Erratum**
+>
 > **Correction 7 (not in the original).**
 > The sums run over $`k`$, but the original multiplies each derivative by $`(\theta_i-\hat{\theta_i})`$. It is now $`(\theta_k-\hat{\theta_k})`$. In the last line, $`f(u_n,\hat{\boldsymbol{\theta}})`$ is now $`f(u_m,\hat{\boldsymbol{\theta}})`$, as in (4.7). An extra closing parenthesis was removed from both lines.
 >

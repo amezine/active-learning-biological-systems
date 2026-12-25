@@ -187,7 +187,8 @@ To give an idea of the form that a merged model can take, let us return to the s
 
 <div class="correction" id="corr-3c">
 
-> [!IMPORTANT]
+> **Erratum**
+>
 > **Correction 3 (not in the original).**
 > This system is built from [(5.1)](chapter-5-sequential-formulation.md#eq-toypb) and contained the same error. In the equations of $`\dot{r}_{3}^{1}`$ and $`\dot{r}_{3}^{2}`$, the inhibition term $`g^{-}_{3,1}`$ of the original is now $`g^{-}_{3,2}`$ (gene 3 inhibited by gene 2).
 >
@@ -197,7 +198,8 @@ To give an idea of the form that a merged model can take, let us return to the s
 
 <div class="correction" id="corr-9a">
 
-> [!IMPORTANT]
+> **Erratum**
+>
 > **Correction 9 (not in the original).**
 > In $`g_{i,j}`$, gene $`i`$ is regulated by gene $`j`$. The original applies these functions to the protein of the regulated gene, $`g_{i,j}(p_i)`$. They now apply to the protein of the regulator, $`g_{i,j}(p_j)`$, as in the definition of the Hill functions ([Equation (1.3)](chapter-1-systems-biology.md#eq-hill_activation)) and in [(5.1)](chapter-5-sequential-formulation.md#eq-toypb).
 >
