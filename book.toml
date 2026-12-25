@@ -10,3 +10,5 @@ default-theme = "light"
 preferred-dark-theme = "navy"
 additional-css = ["theme/thesis.css"]
 no-section-label = false
+site-url = "/active-learning-biological-systems/"
+git-repository-url = "https://github.com/amezine/active-learning-biological-systems"

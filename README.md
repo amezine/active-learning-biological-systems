@@ -1,7 +1,7 @@
 # Active learning for biological systems
 English translation of my PhD thesis (Université Paris-Saclay, 2016): active learning for the design of experiments to identify biological dynamical systems. Built with mdBook.
 
-The original thesis, *Conduite d'expériences par apprentissage actif pour l'identification de systèmes dynamiques biologiques* (NNT 2016SACLE030), is in French and is the only official version. To read the translation here on GitHub, start with the [preface](src/preface.md) or the [table of contents](src/SUMMARY.md).
+The original thesis, *Conduite d'expériences par apprentissage actif pour l'identification de systèmes dynamiques biologiques* (NNT 2016SACLE030), is in French and is the only official version. Read the translation on [its website](https://amezine.github.io/active-learning-biological-systems/), or here on GitHub, starting with the [preface](src/preface.md) or the [table of contents](src/SUMMARY.md).
 
 ## Build
 
@@ -9,6 +9,8 @@ The original thesis, *Conduite d'expériences par apprentissage actif pour l'ide
     mdbook build            # writes the site to book/
 
 Built and tested with mdBook 0.5.4. No plugin is needed.
+
+Each change on the `main` branch rebuilds the website and publishes it on GitHub Pages (`.github/workflows/pages.yml`).
 
 ## Files
 
